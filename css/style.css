@@ -1,0 +1,100 @@
+
+/* ==========================================
+   AUTHENTICATION PAGES
+========================================== */
+
+.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #F8F5F0;
+    font-family: Arial, sans-serif;
+    color: #493A32;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.auth-card {
+    background: #FFFFFF;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(73, 58, 50, 0.08);
+}
+
+.auth-card h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #8C7C70;
+    margin-bottom: 30px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-card label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-card input {
+    padding: 13px;
+    border: 1px solid #DDD5CE;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.auth-card input:focus {
+    outline: 2px solid #A58C78;
+    border-color: transparent;
+}
+
+.auth-card button {
+    margin-top: 12px;
+    padding: 14px;
+    background-color: #6B5143;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    background-color: #513B30;
+}
+
+.auth-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #6B5143;
+    font-weight: 600;
+}
+
+#signup-message {
+    text-align: center;
+    font-size: 14px;
+}
