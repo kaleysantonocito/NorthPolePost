@@ -98,3 +98,8 @@
     text-align: center;
     font-size: 14px;
 }
+
+/* Hide inactive forms */
+[hidden] {
+    display: none !important;
+}

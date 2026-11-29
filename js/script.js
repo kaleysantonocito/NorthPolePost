@@ -50,3 +50,46 @@ if (signupForm) {
         }
     });
 }
+
+
+// ==========================================
+// USER LOGIN
+// ==========================================
+
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const message = document.getElementById("login-message");
+        const button = document.getElementById("login-button");
+
+        button.disabled = true;
+        message.textContent = "Logging in...";
+
+        try {
+            const { data, error } =
+                await supabaseClient.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            if (data.session) {
+                window.location.href = "dashboard.html";
+            }
+
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+}
