@@ -1,28 +1,58 @@
 
 /* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+:root {
+    --background: #F8F5F0;
+    --white: #FFFFFF;
+    --sidebar: #EAE1D7;
+    --text: #493A32;
+    --brown: #6B5143;
+    --brown-hover: #513B30;
+    --muted: #8C7C70;
+    --border: #DDD5CE;
+    --active: #D9C9BA;
+    --danger: #A4544A;
+    --danger-hover: #873E36;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
    AUTHENTICATION PAGES
 ========================================== */
 
 .auth-page {
-    margin: 0;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #F8F5F0;
-    font-family: Arial, sans-serif;
-    color: #493A32;
 }
+
 
 .auth-container {
     width: 100%;
     max-width: 420px;
     padding: 20px;
-    box-sizing: border-box;
 }
 
 .auth-card {
-    background: #FFFFFF;
+    background: var(--white);
     padding: 40px;
     border-radius: 16px;
     box-shadow: 0 8px 30px rgba(73, 58, 50, 0.08);
@@ -36,7 +66,7 @@
 
 .auth-subtitle {
     text-align: center;
-    color: #8C7C70;
+    color: var(--muted);
     margin-bottom: 30px;
 }
 
@@ -53,20 +83,20 @@
 
 .auth-card input {
     padding: 13px;
-    border: 1px solid #DDD5CE;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 14px;
 }
 
 .auth-card input:focus {
-    outline: 2px solid #A58C78;
+    outline: 2px solid var(--active);
     border-color: transparent;
 }
 
 .auth-card button {
     margin-top: 12px;
     padding: 14px;
-    background-color: #6B5143;
+    background-color: var(--brown);
     color: white;
     border: none;
     border-radius: 8px;
@@ -75,7 +105,7 @@
 }
 
 .auth-card button:hover {
-    background-color: #513B30;
+    background-color: var(--brown-hover);
 }
 
 .auth-card button:disabled {
@@ -90,7 +120,7 @@
 }
 
 .auth-footer a {
-    color: #6B5143;
+    color: var(--brown);
     font-weight: 600;
 }
 
@@ -109,13 +139,6 @@
    DASHBOARD
 ========================================== */
 
-.dashboard-page {
-    margin: 0;
-    background: #F8F5F0;
-    color: #493A32;
-    font-family: Arial, sans-serif;
-}
-
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
@@ -125,17 +148,16 @@
 
 .sidebar {
     width: 240px;
-    background: #EAE1D7;
+    background: var(--sidebar);
     padding: 35px 25px;
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
 }
 
 .sidebar-logo {
     font-size: 28px;
     margin: 0 0 50px;
-    color: #493A32;
+    color: var(--text);
 }
 
 .sidebar-nav {
@@ -146,7 +168,7 @@
 
 .sidebar-nav a {
     text-decoration: none;
-    color: #6B5143;
+    color: var(--brown);
     padding: 13px 16px;
     border-radius: 8px;
     font-size: 15px;
@@ -154,7 +176,7 @@
 
 .sidebar-nav a:hover,
 .sidebar-nav a.active {
-    background: #D9C9BA;
+    background: var(--active);
     font-weight: 600;
 }
 
@@ -163,15 +185,15 @@
 .logout-btn {
     margin-top: auto;
     background: transparent;
-    border: 1px solid #6B5143;
-    color: #6B5143;
+    border: 1px solid var(--brown);
+    color: var(--brown);
     padding: 12px;
     border-radius: 8px;
     cursor: pointer;
 }
 
 .logout-btn:hover {
-    background: #D9C9BA;
+    background: var(--active);
 }
 
 /* Main Content */
@@ -195,15 +217,15 @@
 }
 
 .dashboard-header p {
-    color: #8C7C70;
+    color: var(--muted);
     margin: 0;
 }
 
 /* Buttons */
 
 .primary-btn {
-    background: #6B5143;
-    color: white;
+    background: var(--brown);
+    color: var(--white);
     padding: 14px 22px;
     border: none;
     border-radius: 8px;
@@ -212,8 +234,9 @@
 }
 
 .primary-btn:hover {
-    background: #513B30;
+    background: var(--brown-hover);
 }
+
 
 /* Wishlists */
 
@@ -229,12 +252,12 @@
 }
 
 .empty-wishlist {
-    background: white;
+    background: var(--white);
     padding: 45px 30px;
     border-radius: 14px;
     text-align: center;
     grid-column: 1 / -1;
-    border: 1px dashed #D9C9BA;
+    border: 1px dashed var(--active);
 }
 
 .empty-wishlist h4 {
@@ -243,12 +266,186 @@
 }
 
 .empty-wishlist p {
-    color: #8C7C70;
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.6;
 }
 
-/* Responsive Layout */
+/* ==========================================
+   CREATE WISHLIST MODAL
+========================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 35, 30, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 430px;
+    color: var(--text);
+}
+
+.modal-content h2 {
+    margin: 0 0 10px;
+}
+
+.modal-content > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-content label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-content input,
+.modal-content textarea {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    width: 100%;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--brown);
+    border: 1px solid var(--brown);
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   WISHLIST CARDS
+========================================== */
+
+.wishlist-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    min-height: 120px;
+    box-shadow: 0 4px 15px rgba(73, 58, 50, 0.04);
+}
+
+.wishlist-card h4 {
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.wishlist-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.wishlist-card:hover {
+    box-shadow: 0 8px 25px rgba(73, 58, 50, 0.10);
+}
+
+
+/* Clickable Wishlist Cards */
+
+.wishlist-card {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(73, 58, 50, 0.12);
+}
+
+.wishlist-card:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   INDIVIDUAL WISHLIST PAGE
+========================================== */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   WISHLIST ACTION BUTTONS
+========================================== */
+
+.wishlist-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.delete-btn {
+    background: var(--danger);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.delete-btn:hover {
+    background: var(--danger-hover);
+}
+
+.delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
 
 @media (max-width: 768px) {
     .dashboard-layout {
@@ -282,179 +479,3 @@
         align-items: flex-start;
     }
 }
-
-
-/* ==========================================
-   CREATE WISHLIST MODAL
-========================================== */
-
-[hidden] {
-    display: none !important;
-}
-
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(45, 35, 30, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 1000;
-}
-
-.modal-content {
-    background: white;
-    padding: 35px;
-    border-radius: 16px;
-    width: 100%;
-    max-width: 430px;
-    box-sizing: border-box;
-    color: #493A32;
-}
-
-.modal-content h2 {
-    margin: 0 0 10px;
-}
-
-.modal-content > p {
-    color: #8C7C70;
-    margin-bottom: 25px;
-}
-
-.modal-content form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.modal-content label {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.modal-content input,
-.modal-content textarea {
-    padding: 12px;
-    border: 1px solid #DDD5CE;
-    border-radius: 8px;
-    font: inherit;
-    box-sizing: border-box;
-    width: 100%;
-}
-
-.modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.secondary-btn {
-    background: transparent;
-    color: #6B5143;
-    border: 1px solid #6B5143;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* ==========================================
-   WISHLIST CARDS
-========================================== */
-
-.wishlist-card {
-    background: white;
-    border: 1px solid #E5DDD5;
-    border-radius: 14px;
-    padding: 25px;
-    min-height: 120px;
-    box-shadow: 0 4px 15px rgba(73, 58, 50, 0.04);
-}
-
-.wishlist-card h4 {
-    font-size: 19px;
-    margin: 0 0 12px;
-}
-
-.wishlist-card p {
-    font-size: 14px;
-    color: #8C7C70;
-    line-height: 1.6;
-    margin: 0;
-}
-
-.wishlist-card:hover {
-    box-shadow: 0 8px 25px rgba(73, 58, 50, 0.10);
-}
-
-
-/* Clickable Wishlist Cards */
-
-.wishlist-card {
-    display: block;
-    text-decoration: none;
-    color: #493A32;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.wishlist-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(73, 58, 50, 0.12);
-}
-
-.wishlist-card:focus-visible {
-    outline: 2px solid #6B5143;
-    outline-offset: 3px;
-}
-
-
-/* ==========================================
-   INDIVIDUAL WISHLIST PAGE
-========================================== */
-
-.back-link {
-    display: inline-block;
-    margin-bottom: 30px;
-    color: #8C7C70;
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.back-link:hover {
-    color: #493A32;
-    text-decoration: underline;
-}
-
-
-/* ==========================================
-   WISHLIST ACTION BUTTONS
-========================================== */
-
-.wishlist-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.delete-btn {
-    background: #A4544A;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.delete-btn:hover {
-    background: #873E36;
-}
-
-.delete-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
