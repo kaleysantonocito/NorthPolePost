@@ -206,9 +206,14 @@ async function loadWishlists() {
         return;
     }
 
+    
     wishlists.forEach((wishlist) => {
-        const card = document.createElement("div");
+        // Create a clickable wishlist card
+        const card = document.createElement("a");
         card.className = "wishlist-card";
+
+        // Pass the wishlist ID to the detail page
+        card.href = `wishlist.html?id=${wishlist.wishlist_id}`;
 
         const title = document.createElement("h4");
         title.textContent = wishlist.name;
@@ -220,6 +225,7 @@ async function loadWishlists() {
         card.append(title, description);
         wishlistGrid.appendChild(card);
     });
+
 }
 
 // Create a wishlist
@@ -278,4 +284,64 @@ if (wishlistForm) {
 // Load saved wishlists when the dashboard opens
 if (wishlistGrid) {
     loadWishlists();
+}
+
+
+// ==========================================
+// INDIVIDUAL WISHLIST PAGE
+// ==========================================
+
+async function loadWishlistDetails() {
+    const wishlistTitle = document.getElementById("wishlist-title");
+    const wishlistDescription = document.getElementById("wishlist-description");
+
+    // Only run on the individual wishlist page
+    if (!wishlistTitle) return;
+
+    // Get wishlist ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const wishlistId = params.get("id");
+
+    if (!wishlistId || !/^\d+$/.test(wishlistId)) {
+        wishlistTitle.textContent = "Invalid wishlist";
+        return;
+    }
+
+    // Get currently logged-in user
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    // Retrieve the selected wishlist
+    const { data: wishlist, error } = await supabaseClient
+        .from("wishlists")
+        .select("wishlist_id, name, description")
+        .eq("wishlist_id", wishlistId)
+        .eq("user_id", user.id)
+        .single();
+
+    if (error || !wishlist) {
+        wishlistTitle.textContent = "Wishlist not found";
+        wishlistDescription.textContent =
+            "This wishlist doesn't exist or you don't have access to it.";
+
+        document.getElementById("add-item-btn").hidden = true;
+        return;
+    }
+
+    // Display wishlist information
+    wishlistTitle.textContent = wishlist.name;
+    wishlistDescription.textContent =
+        wishlist.description || "Your favorite finds.";
+
+    document.title = wishlist.name + " | Wishlist App";
+}
+
+// Load wishlist information when the page opens
+if (document.getElementById("wishlist-title")) {
+    loadWishlistDetails();
 }

@@ -387,3 +387,42 @@
 .wishlist-card:hover {
     box-shadow: 0 8px 25px rgba(73, 58, 50, 0.10);
 }
+
+
+/* Clickable Wishlist Cards */
+
+.wishlist-card {
+    display: block;
+    text-decoration: none;
+    color: #493A32;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(73, 58, 50, 0.12);
+}
+
+.wishlist-card:focus-visible {
+    outline: 2px solid #6B5143;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   INDIVIDUAL WISHLIST PAGE
+========================================== */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #8C7C70;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #493A32;
+    text-decoration: underline;
+}
