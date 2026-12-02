@@ -282,3 +282,108 @@
         align-items: flex-start;
     }
 }
+
+
+/* ==========================================
+   CREATE WISHLIST MODAL
+========================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 35, 30, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+    color: #493A32;
+}
+
+.modal-content h2 {
+    margin: 0 0 10px;
+}
+
+.modal-content > p {
+    color: #8C7C70;
+    margin-bottom: 25px;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-content label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-content input,
+.modal-content textarea {
+    padding: 12px;
+    border: 1px solid #DDD5CE;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: #6B5143;
+    border: 1px solid #6B5143;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   WISHLIST CARDS
+========================================== */
+
+.wishlist-card {
+    background: white;
+    border: 1px solid #E5DDD5;
+    border-radius: 14px;
+    padding: 25px;
+    min-height: 120px;
+    box-shadow: 0 4px 15px rgba(73, 58, 50, 0.04);
+}
+
+.wishlist-card h4 {
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.wishlist-card p {
+    font-size: 14px;
+    color: #8C7C70;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.wishlist-card:hover {
+    box-shadow: 0 8px 25px rgba(73, 58, 50, 0.10);
+}

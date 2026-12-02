@@ -135,3 +135,147 @@ if (logoutButton) {
         window.location.replace("login.html");
     });
 }
+
+
+// ==========================================
+// WISHLIST CREATION AND DISPLAY
+// ==========================================
+
+const createWishlistBtn = document.getElementById("create-wishlist-btn");
+const wishlistModal = document.getElementById("wishlist-modal");
+const cancelWishlistBtn = document.getElementById("cancel-wishlist-btn");
+const wishlistForm = document.getElementById("wishlist-form");
+const wishlistGrid = document.getElementById("wishlist-grid");
+
+// Open the modal
+if (createWishlistBtn) {
+    createWishlistBtn.addEventListener("click", () => {
+        wishlistModal.hidden = false;
+        document.getElementById("wishlist-name").focus();
+    });
+}
+
+// Close the modal
+if (cancelWishlistBtn) {
+    cancelWishlistBtn.addEventListener("click", () => {
+        wishlistModal.hidden = true;
+        wishlistForm.reset();
+        document.getElementById("wishlist-message").textContent = "";
+    });
+}
+
+// Display wishlists on the dashboard
+async function loadWishlists() {
+    if (!wishlistGrid) return;
+
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const { data: wishlists, error } = await supabaseClient
+        .from("wishlists")
+        .select("wishlist_id, name, description")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Error loading wishlists:", error);
+        wishlistGrid.textContent = "Unable to load wishlists.";
+        return;
+    }
+
+    wishlistGrid.replaceChildren();
+
+    if (wishlists.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-wishlist";
+
+        const heading = document.createElement("h4");
+        heading.textContent = "No wishlists yet";
+
+        const description = document.createElement("p");
+        description.textContent =
+            "Create your first wishlist to start saving your favorite finds.";
+
+        empty.append(heading, description);
+        wishlistGrid.appendChild(empty);
+        return;
+    }
+
+    wishlists.forEach((wishlist) => {
+        const card = document.createElement("div");
+        card.className = "wishlist-card";
+
+        const title = document.createElement("h4");
+        title.textContent = wishlist.name;
+
+        const description = document.createElement("p");
+        description.textContent =
+            wishlist.description || "Your favorite finds.";
+
+        card.append(title, description);
+        wishlistGrid.appendChild(card);
+    });
+}
+
+// Create a wishlist
+if (wishlistForm) {
+    wishlistForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById("wishlist-name").value.trim();
+        const description =
+            document.getElementById("wishlist-description").value.trim();
+
+        const message = document.getElementById("wishlist-message");
+        const saveButton = document.getElementById("save-wishlist-btn");
+
+        if (!name) {
+            message.textContent = "Please enter a wishlist name.";
+            return;
+        }
+
+        saveButton.disabled = true;
+        message.textContent = "Creating wishlist...";
+
+        try {
+            const { data: { user }, error: authError } =
+                await supabaseClient.auth.getUser();
+
+            if (authError || !user) {
+                throw new Error("Please log in again.");
+            }
+
+            const { error } = await supabaseClient
+                .from("wishlists")
+                .insert({
+                    user_id: user.id,
+                    name: name,
+                    description: description
+                });
+
+            if (error) throw error;
+
+            wishlistForm.reset();
+            wishlistModal.hidden = true;
+            message.textContent = "";
+
+            await loadWishlists();
+
+        } catch (error) {
+            console.error("Error creating wishlist:", error);
+            message.textContent = error.message;
+        } finally {
+            saveButton.disabled = false;
+        }
+    });
+}
+
+// Load saved wishlists when the dashboard opens
+if (wishlistGrid) {
+    loadWishlists();
+}

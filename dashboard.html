@@ -80,6 +80,47 @@
 
     </div>
 
+        <!-- Create Wishlist Modal -->
+        <div id="wishlist-modal" class="modal-overlay" hidden>
+            <div class="modal-content">
+                <h2>Create a Wishlist</h2>
+                <p>Start a new collection of your favorite finds.</p>
+
+                <form id="wishlist-form">
+                    <label for="wishlist-name">Wishlist Name</label>
+                    <input
+                        type="text"
+                        id="wishlist-name"
+                        placeholder="e.g. Christmas Wishlist"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="wishlist-description">Description</label>
+                    <textarea
+                        id="wishlist-description"
+                        placeholder="What's this wishlist for?"
+                        rows="3"
+                    ></textarea>
+
+                    <p id="wishlist-message" role="status"></p>
+
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-wishlist-btn"
+                                class="secondary-btn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" id="save-wishlist-btn"
+                                class="primary-btn">
+                            Create Wishlist
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
     <!-- Supabase JavaScript Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Supabase Configuration -->
