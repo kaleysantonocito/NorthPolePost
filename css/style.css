@@ -426,3 +426,35 @@
     color: #493A32;
     text-decoration: underline;
 }
+
+
+/* ==========================================
+   WISHLIST ACTION BUTTONS
+========================================== */
+
+.wishlist-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.delete-btn {
+    background: #A4544A;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.delete-btn:hover {
+    background: #873E36;
+}
+
+.delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+

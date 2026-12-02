@@ -345,3 +345,152 @@ async function loadWishlistDetails() {
 if (document.getElementById("wishlist-title")) {
     loadWishlistDetails();
 }
+
+
+// ==========================================
+// EDIT AND DELETE WISHLIST
+// ==========================================
+
+const editWishlistBtn = document.getElementById("edit-wishlist-btn");
+const deleteWishlistBtn = document.getElementById("delete-wishlist-btn");
+
+if (editWishlistBtn && deleteWishlistBtn) {
+    const wishlistId = new URLSearchParams(
+        window.location.search
+    ).get("id");
+
+    const editModal = document.getElementById("edit-wishlist-modal");
+    const deleteModal = document.getElementById("delete-wishlist-modal");
+
+    const editForm = document.getElementById("edit-wishlist-form");
+    const editMessage = document.getElementById("edit-wishlist-message");
+    const deleteMessage = document.getElementById("delete-wishlist-message");
+
+    const saveBtn = document.getElementById("save-edit-btn");
+    const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+
+    // Open Edit Modal and load current details
+    editWishlistBtn.addEventListener("click", async () => {
+        const { data: { user }, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError || !user) return;
+
+        const { data, error } = await supabaseClient
+            .from("wishlists")
+            .select("name, description")
+            .eq("wishlist_id", wishlistId)
+            .eq("user_id", user.id)
+            .single();
+
+        if (error || !data) {
+            alert("Unable to load wishlist.");
+            return;
+        }
+
+        document.getElementById("edit-wishlist-name").value = data.name;
+        document.getElementById("edit-wishlist-description").value =
+            data.description || "";
+
+        editMessage.textContent = "";
+        editModal.hidden = false;
+    });
+
+    // Cancel editing
+    document.getElementById("cancel-edit-btn")
+        .addEventListener("click", () => {
+            editModal.hidden = true;
+        });
+
+    // Save updated wishlist
+    editForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById("edit-wishlist-name")
+            .value.trim();
+
+        const description = document.getElementById(
+            "edit-wishlist-description"
+        ).value.trim();
+
+        if (!name) {
+            editMessage.textContent = "Wishlist name is required.";
+            return;
+        }
+
+        saveBtn.disabled = true;
+        editMessage.textContent = "Saving changes...";
+
+        try {
+            const { data: { user }, error: authError } =
+                await supabaseClient.auth.getUser();
+
+            if (authError || !user) {
+                throw new Error("Please log in again.");
+            }
+
+            const { data, error } = await supabaseClient
+                .from("wishlists")
+                .update({ name, description })
+                .eq("wishlist_id", wishlistId)
+                .eq("user_id", user.id)
+                .select("wishlist_id")
+                .maybeSingle();
+
+            if (error) throw error;
+            if (!data) throw new Error("Wishlist was not updated.");
+
+            editModal.hidden = true;
+            await loadWishlistDetails();
+
+        } catch (error) {
+            editMessage.textContent = error.message;
+        } finally {
+            saveBtn.disabled = false;
+        }
+    });
+
+    // Open delete confirmation
+    deleteWishlistBtn.addEventListener("click", () => {
+        deleteMessage.textContent = "";
+        deleteModal.hidden = false;
+    });
+
+    // Cancel deletion
+    document.getElementById("cancel-delete-btn")
+        .addEventListener("click", () => {
+            deleteModal.hidden = true;
+        });
+
+    // Confirm deletion
+    confirmDeleteBtn.addEventListener("click", async () => {
+        confirmDeleteBtn.disabled = true;
+        deleteMessage.textContent = "Deleting wishlist...";
+
+        try {
+            const { data: { user }, error: authError } =
+                await supabaseClient.auth.getUser();
+
+            if (authError || !user) {
+                throw new Error("Please log in again.");
+            }
+
+            const { data, error } = await supabaseClient
+                .from("wishlists")
+                .delete()
+                .eq("wishlist_id", wishlistId)
+                .eq("user_id", user.id)
+                .select("wishlist_id")
+                .maybeSingle();
+
+            if (error) throw error;
+            if (!data) throw new Error("Wishlist was not deleted.");
+
+            window.location.replace("dashboard.html");
+
+        } catch (error) {
+            deleteMessage.textContent = error.message;
+            confirmDeleteBtn.disabled = false;
+        }
+    });
+}
