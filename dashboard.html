@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Wishlist App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page" hidden>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h1 class="sidebar-logo">wishlist.</h1>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="active">
+                    Dashboard
+                </a>
+
+                <a href="wishlists.html">
+                    My Wishlists
+                </a>
+
+                <a href="discover.html">
+                    Discover
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+            </nav>
+
+            <button id="logout-button" class="logout-btn">
+                Log Out
+            </button>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-content">
+
+            <!-- Welcome Section -->
+            <div class="dashboard-header">
+                <div>
+                    <h2>Welcome back!</h2>
+                    <p>All your favorite finds, in one place.</p>
+                </div>
+
+                <button
+                    id="create-wishlist-btn"
+                    class="primary-btn"
+                    type="button"
+                >
+                    + Create Wishlist
+                </button>
+            </div>
+
+            <!-- Wishlists Section -->
+            <section class="wishlist-section">
+                <h3>My Wishlists</h3>
+
+                <div id="wishlist-grid" class="wishlist-grid">
+
+                    <!-- Empty State -->
+                    <div class="empty-wishlist">
+                        <h4>No wishlists yet</h4>
+                        <p>
+                            Create your first wishlist to start
+                            saving your favorite finds.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Supabase JavaScript Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Supabase Configuration -->
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+
