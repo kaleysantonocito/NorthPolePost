@@ -1108,3 +1108,38 @@ button:disabled {
 }
 
 
+/* ==========================================
+   RECENT LETTER CARDS
+========================================== */
+
+.recent-letter-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+}
+
+.recent-letter-card h4 {
+    font-family: Georgia, serif;
+    color: var(--text);
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.recent-letter-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+.letter-status {
+    display: inline-block;
+    background: #F0E6DD;
+    color: var(--brown);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+

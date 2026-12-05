@@ -652,3 +652,257 @@ if (document.body.classList.contains("letter-page")) {
 
     checkLetterAuth();
 }
+
+
+ // ==========================================
+ // LOAD CHILDREN INTO LETTER DROPDOWN
+ // ==========================================
+
+const letterChildSelect = document.getElementById("letter-child");
+
+async function loadLetterChildren() {
+    if (!letterChildSelect) return;
+
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const { data: children, error } = await supabaseClient
+        .from("children")
+        .select("child_id, first_name")
+        .eq("parent_id", user.id)
+        .order("first_name", { ascending: true });
+
+    if (error) {
+        console.error("Error loading children:", error);
+        return;
+    }
+
+    letterChildSelect.innerHTML =
+        '<option value="">Select a child</option>';
+
+    children.forEach((child) => {
+        const option = document.createElement("option");
+
+        option.value = child.child_id;
+        option.textContent = child.first_name;
+
+        letterChildSelect.appendChild(option);
+    });
+
+    // Select a child automatically if passed in URL
+    const params = new URLSearchParams(window.location.search);
+    const childId = params.get("child");
+
+    if (childId) {
+        letterChildSelect.value = childId;
+    }
+    letterChildSelect.dispatchEvent(new Event("change"));
+}
+
+if (letterChildSelect) {
+    loadLetterChildren();
+}
+
+
+// ==========================================
+// LETTER SIGNATURE
+// ==========================================
+
+const childDropdown = document.getElementById("letter-child");
+const letterSignature = document.getElementById("letter-signature");
+
+if (childDropdown && letterSignature) {
+    function updateLetterSignature() {
+        const selectedOption =
+            childDropdown.options[childDropdown.selectedIndex];
+
+        letterSignature.textContent = childDropdown.value
+            ? selectedOption.textContent + " ❤️"
+            : "";
+    }
+
+    childDropdown.addEventListener("change", updateLetterSignature);
+
+    // Update after child options have loaded
+    updateLetterSignature();
+}
+
+
+ // ==========================================
+ // SEND LETTER TO SANTA
+ // ==========================================
+
+const santaLetterForm = document.getElementById("santa-letter-form");
+
+if (santaLetterForm) {
+    santaLetterForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const childId = document.getElementById("letter-child").value;
+        const letterText = document.getElementById("letter-text").value.trim();
+
+        const message = document.getElementById("letter-message");
+        const sendButton = document.getElementById("send-letter-btn");
+
+        // Validate form
+        if (!childId || !letterText) {
+            message.textContent =
+                "Please select your name and write a letter first.";
+            return;
+        }
+
+        sendButton.disabled = true;
+        message.textContent = "Sending your letter to the North Pole...";
+
+        try {
+            // Verify signed-in parent
+            const { data: { user }, error: authError } =
+                await supabaseClient.auth.getUser();
+
+            if (authError || !user) {
+                throw new Error("Please log in again.");
+            }
+
+            // Confirm child belongs to this parent
+            const { data: child, error: childError } =
+                await supabaseClient
+                    .from("children")
+                    .select("child_id")
+                    .eq("child_id", childId)
+                    .eq("parent_id", user.id)
+                    .single();
+
+            if (childError || !child) {
+                throw new Error("Unable to verify child profile.");
+            }
+
+            // Save letter to Supabase
+            const { error } = await supabaseClient
+                .from("santa_letters")
+                .insert({
+                    child_id: child.child_id,
+                    letter_text: letterText,
+                    status: "pending"
+                });
+
+            if (error) throw error;
+
+            // Success
+            message.textContent =
+                "Your letter has arrived at the North Pole! 🎄";
+
+            document.getElementById("letter-text").value = "";
+
+        } catch (error) {
+            console.error("Error sending letter:", error);
+            message.textContent = error.message;
+        } finally {
+            sendButton.disabled = false;
+        }
+    });
+}
+
+
+// ==========================================
+// DASHBOARD - RECENT LETTERS
+// ==========================================
+
+async function loadRecentLetters() {
+    const lettersContainer = document.getElementById("recent-letters");
+    if (!lettersContainer) return;
+
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    // Get parent's children
+    const { data: children, error: childrenError } =
+        await supabaseClient
+            .from("children")
+            .select("child_id, first_name")
+            .eq("parent_id", user.id);
+
+    if (childrenError) {
+        console.error(childrenError);
+        lettersContainer.textContent = "Unable to load letters.";
+        return;
+    }
+
+    const childIds = children.map(child => child.child_id);
+
+    if (childIds.length === 0) {
+        lettersContainer.textContent = "No letters received yet.";
+        return;
+    }
+
+    // Get letters belonging to those children
+    const { data: letters, error } = await supabaseClient
+        .from("santa_letters")
+        .select("letter_id, child_id, status, created_at")
+        .in("child_id", childIds)
+        .order("created_at", { ascending: false })
+        .limit(5);
+        
+    if (error) {
+        console.error(error);
+        lettersContainer.textContent = "Unable to load letters.";
+        return;
+    }
+
+    // Update Letters Received counter
+    const lettersCount = document.getElementById("letters-count");
+
+    if (lettersCount) {
+        lettersCount.textContent = letters.length;
+    }
+
+    lettersContainer.replaceChildren();
+
+    if (letters.length === 0) {
+        lettersContainer.textContent = "No letters received yet.";
+        return;
+    }
+
+    // Show recent letters
+    letters.forEach(letter => {
+        const child = children.find(c => c.child_id === letter.child_id);
+
+        const card = document.createElement("div");
+        card.className = "recent-letter-card";
+
+        const title = document.createElement("h4");
+        title.textContent =
+            `${child?.first_name || "Child"}'s Letter to Santa`;
+
+        const date = document.createElement("p");
+        date.textContent = new Date(letter.created_at)
+            .toLocaleDateString();
+
+        const status = document.createElement("span");
+        status.className = "letter-status";
+        status.textContent =
+            letter.status === "completed"
+                ? "Reply Ready"
+                : letter.status === "failed"
+                ? "Processing Failed"
+                : "Awaiting Santa's Reply";
+
+        card.append(title, date, status);
+        lettersContainer.appendChild(card);
+    });
+}
+
+// Load letters when dashboard opens
+if (document.getElementById("recent-letters")) {
+    loadRecentLetters();
+}
+
