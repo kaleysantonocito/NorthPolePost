@@ -961,3 +961,150 @@ button:disabled {
     margin-top: 15px;
 }
 
+
+/* ==========================================
+   NORTH POLE LETTER PAGE
+========================================== */
+
+.letter-page {
+    min-height: 100vh;
+    background: #F7EDE3;
+}
+
+/* Main Container */
+
+.north-pole-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Page Header */
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.letter-header h1 {
+    font-family: Georgia, serif;
+    color: var(--dark-red);
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.letter-header p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.letter-header p:first-child {
+    color: var(--red);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Letter Paper */
+
+.letter-paper {
+    background: #FFFDF7;
+    border: 2px solid #E8D8C5;
+    border-radius: 16px;
+    padding: 45px;
+    box-shadow: 0 10px 30px rgba(80, 40, 30, 0.08);
+}
+
+.letter-paper form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Form Labels */
+
+.letter-paper label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Child Selection */
+
+.letter-paper select {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.letter-paper select:focus {
+    outline: 2px solid var(--gold);
+    border-color: transparent;
+}
+
+/* Letter Greeting and Signoff */
+
+.letter-greeting,
+.letter-signoff {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: var(--dark-red);
+    margin: 15px 0 0;
+}
+
+/* Letter Writing Area */
+
+.letter-paper textarea {
+    width: 100%;
+    min-height: 280px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    resize: vertical;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 2;
+    color: var(--text);
+    background-color: #FFFDF7;
+}
+
+.letter-paper textarea:focus {
+    outline: 2px solid var(--gold);
+    border-color: transparent;
+}
+
+.letter-paper textarea::placeholder {
+    color: #A99B8D;
+}
+
+/* Send to Santa Button */
+
+.letter-paper .primary-btn {
+    align-self: center;
+    padding: 15px 35px;
+    border-radius: 30px;
+    background: var(--red);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.letter-paper .primary-btn:hover {
+    background: var(--dark-red);
+}
+
+/* Confirmation Message */
+
+#letter-message {
+    text-align: center;
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+

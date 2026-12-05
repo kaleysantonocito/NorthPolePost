@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="letter-page" hidden>
+
+    <main class="north-pole-container">
+
+        <a href="dashboard.html">Back to Dashboard</a>
+
+        <header class="letter-header">
+            <p>NORTH POLE POST OFFICE</p>
+            <h1>Write a letter to Santa 🎅</h1>
+            <p>Santa can't wait to hear from you!</p>
+        </header>
+
+        <section class="letter-paper">
+            <form id="santa-letter-form">
+
+                <label for="letter-child">
+                    Who is writing to Santa?
+                </label>
+
+                <select id="letter-child" required>
+                    <option value="">Select a child</option>
+                </select>
+
+                <p class="letter-greeting">Dear Santa,</p>
+
+                <label for="letter-text">
+                    Your Letter
+                </label>
+
+                <textarea 
+                    id="letter-text"
+                    placeholder="Dear Santa, I've been really good this year..."
+                    rows="10"
+                    maxlength="500"
+                    required
+                ></textarea>
+
+                <p class="letter-signoff">Sincerely,</p>
+
+                <button type="submit" id="send-letter-btn" class="primary-btn">
+                    Send to Santa
+                </button>
+
+                <p id="letter-message" role="status"></p>
+            </form>
+            </section>
+
+            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+            <script src="js/supabase.js"></script>
+            <script src="js/script.js"></script>
+
+    </main>
+</body>
+</html>

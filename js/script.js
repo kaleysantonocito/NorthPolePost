@@ -633,3 +633,22 @@ if (childrenGrid) {
     loadChildren();
 }
 
+// ==========================================
+// LETTER PAGE AUTHENTICATION
+// ==========================================
+
+if (document.body.classList.contains("letter-page")) {
+    async function checkLetterAuth() {
+        const { data: { user }, error } =
+            await supabaseClient.auth.getUser();
+
+        if (error || !user) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        document.body.hidden = false;
+    }
+
+    checkLetterAuth();
+}
