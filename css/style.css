@@ -447,14 +447,6 @@ button:disabled {
     margin: 0;
 }
 
-.winter-scene {
-    display: flex;
-    align-items: flex-end;
-    font-size: 46px;
-    white-space: nowrap;
-    opacity: 0.8;
-}
-
 
 /* ==========================================
    DASHBOARD STATISTICS
