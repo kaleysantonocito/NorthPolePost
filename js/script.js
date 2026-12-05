@@ -494,3 +494,142 @@ if (editWishlistBtn && deleteWishlistBtn) {
         }
     });
 }
+
+
+// ==========================================
+// CHILD PROFILES
+// ==========================================
+
+const addChildBtn = document.getElementById("add-child-btn");
+const childModal = document.getElementById("child-modal");
+const childForm = document.getElementById("child-form");
+const childrenGrid = document.getElementById("children-grid");
+
+// Open Add Child popup
+if (addChildBtn) {
+    addChildBtn.addEventListener("click", () => {
+        document.getElementById("child-message").textContent = "";
+        childModal.hidden = false;
+    });
+}
+
+// Close popup
+const cancelChildBtn = document.getElementById("cancel-child-btn");
+
+if (cancelChildBtn) {
+    cancelChildBtn.addEventListener("click", () => {
+        childModal.hidden = true;
+        childForm.reset();
+    });
+}
+
+// Load children from Supabase
+async function loadChildren() {
+    if (!childrenGrid) return;
+
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const { data: children, error } = await supabaseClient
+        .from("children")
+        .select("child_id, first_name, age")
+        .eq("parent_id", user.id)
+        .order("created_at", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        childrenGrid.textContent = "Unable to load children.";
+        return;
+    }
+
+    childrenGrid.replaceChildren();
+
+    if (children.length === 0) {
+        childrenGrid.textContent = "No children added yet.";
+        return;
+    }
+
+    children.forEach((child) => {
+        const card = document.createElement("div");
+        card.className = "child-card";
+
+        const name = document.createElement("h4");
+        name.textContent = child.first_name;
+
+        const age = document.createElement("p");
+        age.textContent = child.age !== null
+            ? `Age ${child.age}`
+            : "Age not provided";
+
+        card.append(name, age);
+        childrenGrid.appendChild(card);
+    });
+}
+
+// Save child profile
+if (childForm) {
+    childForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const firstName =
+            document.getElementById("child-name").value.trim();
+
+        const ageInput =
+            document.getElementById("child-age").value;
+
+        const age = ageInput === "" ? null : Number(ageInput);
+
+        const message = document.getElementById("child-message");
+        const saveButton = document.getElementById("save-child-btn");
+
+        if (!firstName || firstName.length > 50 ||
+            (age !== null && (!Number.isInteger(age) || age < 1 || age > 17))) {
+            message.textContent = "Please enter valid child details.";
+            return;
+        }
+
+        saveButton.disabled = true;
+        message.textContent = "Saving...";
+
+        try {
+            const { data: { user }, error: authError } =
+                await supabaseClient.auth.getUser();
+
+            if (authError || !user) {
+                throw new Error("Please log in again.");
+            }
+
+            const { error } = await supabaseClient
+                .from("children")
+                .insert({
+                    parent_id: user.id,
+                    first_name: firstName,
+                    age: age
+                });
+
+            if (error) throw error;
+
+            childForm.reset();
+            childModal.hidden = true;
+            message.textContent = "";
+
+            await loadChildren();
+
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            saveButton.disabled = false;
+        }
+    });
+}
+
+// Load child profiles on the dashboard
+if (childrenGrid) {
+    loadChildren();
+}
+

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -76,6 +75,23 @@
                 </div>
             </section>
 
+
+            <!-- My Children Section -->
+            <section class="children-section">
+                <div class="section-header">
+                    <h3>My Children</h3>
+
+                    <button id="add-child-btn" class="primary-btn" type="button">
+                        + Add Child
+                    </button>
+                </div>
+
+                <div id="children-grid" class="children-grid">
+                    <p>Loading children...</p>
+                </div>
+            </section>
+
+
         </main>
 
     </div>
@@ -119,6 +135,48 @@
                 </form>
             </div>
         </div>
+
+
+        <!-- Add Child Modal -->
+        <div id="child-modal" class="modal-overlay" hidden>
+            <div class="modal-content">
+                <h2>Add a Child</h2>
+                <p>Create a profile for your child's Santa letters.</p>
+
+                <form id="child-form">
+                    <label for="child-name">First Name</label>
+                    <input
+                        type="text"
+                        id="child-name"
+                        maxlength="50"
+                        required
+                    >
+
+                    <label for="child-age">Age (Optional)</label>
+                    <input
+                        type="number"
+                        id="child-age"
+                        min="1"
+                        max="17"
+                    >
+
+                    <p id="child-message" role="status"></p>
+
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-child-btn"
+                            class="secondary-btn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" id="save-child-btn"
+                            class="primary-btn">
+                            Add Child
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
 
 
     <!-- Supabase JavaScript Library -->
