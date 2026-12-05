@@ -1,190 +1,336 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Wishlist App</title>
+    <title>Parent Dashboard | Letters to Santa</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="dashboard-page" hidden>
+<body class="dashboard-page santa-page" hidden>
 
-    <div class="dashboard-layout">
+    <div class="dashboard-layout santa-layout">
 
         <!-- Sidebar -->
-        <aside class="sidebar">
-            <h1 class="sidebar-logo">wishlist.</h1>
+        <aside class="sidebar santa-sidebar">
+            <div class="santa-logo">
+                <span class="logo-small">✦ North Pole Post ✦</span>
+                <span>Letters to</span>
+                <strong>Santa</strong>
+                <span class="logo-stamp">✉</span>
+            </div>
 
-            <nav class="sidebar-nav">
+            <nav class="sidebar-nav santa-nav">
                 <a href="dashboard.html" class="active">
-                    Dashboard
+                    <span>⌂</span> Dashboard
                 </a>
 
-                <a href="wishlists.html">
-                    My Wishlists
+                <a href="#children-section">
+                    <span>♧</span> My Children
                 </a>
 
-                <a href="discover.html">
-                    Discover
+                <a href="#gift-lists-section">
+                    <span>🎁</span> Gift Lists
+                </a>
+
+                <a href="#letters-section">
+                    <span>✉</span> Letters
                 </a>
 
                 <a href="profile.html">
-                    Profile
+                    <span>⚙</span> Settings
                 </a>
             </nav>
 
+            <div class="sidebar-decoration">
+                <span>✦  ✧  ✦</span>
+                <p>❄ 🎄 ❄ 🎄 ❄</p>
+            </div>
+
             <button id="logout-button" class="logout-btn">
-                Log Out
+                ↪ Log Out
             </button>
         </aside>
 
-        <!-- Main Dashboard Content -->
-        <main class="dashboard-content">
+        <!-- Main Parent Dashboard -->
+        <main class="dashboard-content santa-content">
 
-            <!-- Welcome Section -->
-            <div class="dashboard-header">
-                <div>
-                    <h2>Welcome back!</h2>
-                    <p>All your favorite finds, in one place.</p>
+            <!-- Welcome -->
+            <header class="santa-welcome">
+                <div class="welcome-text">
+                    <p class="eyebrow">Parent Dashboard</p>
+                    <h1>Welcome back! 🎅</h1>
+                    <p>
+                        View your children's letters, gift requests,
+                        and shopping progress.
+                    </p>
                 </div>
 
-                <button
-                    id="create-wishlist-btn"
-                    class="primary-btn"
-                    type="button"
-                >
-                    + Create Wishlist
-                </button>
-            </div>
+                <div class="winter-scene" aria-hidden="true">
+                    <span>❄</span>
+                    <span>🌲</span>
+                    <span>🏠</span>
+                    <span>🌲</span>
+                </div>
+            </header>
 
-            <!-- Wishlists Section -->
-            <section class="wishlist-section">
-                <h3>My Wishlists</h3>
+            <!-- Dashboard Statistics -->
+            <section class="stats-grid" aria-label="Gift statistics">
 
-                <div id="wishlist-grid" class="wishlist-grid">
-
-                    <!-- Empty State -->
-                    <div class="empty-wishlist">
-                        <h4>No wishlists yet</h4>
-                        <p>
-                            Create your first wishlist to start
-                            saving your favorite finds.
-                        </p>
+                <div class="stat-card">
+                    <span class="stat-icon">✉</span>
+                    <div>
+                        <h3>Letters Received</h3>
+                        <p id="letters-count">0</p>
                     </div>
-
                 </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🎁</span>
+                    <div>
+                        <h3>Total Gift Requests</h3>
+                        <p id="gifts-count">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🛒</span>
+                    <div>
+                        <h3>Purchased</h3>
+                        <p id="purchased-count">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card progress-stat">
+                    <div class="progress-circle" id="progress-circle">
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div>
+                        <h3>Gifts Purchased</h3>
+                        <p id="progress-fraction">0 of 0</p>
+                    </div>
+                </div>
+
             </section>
 
+            <!-- Main Dashboard Grid -->
+            <div class="santa-dashboard-grid">
 
-            <!-- My Children Section -->
-            <section class="children-section">
-                <div class="section-header">
-                    <h3>My Children</h3>
+                <!-- Left Column -->
+                <div class="dashboard-column">
 
-                    <button id="add-child-btn" class="primary-btn" type="button">
-                        + Add Child
+                    <!-- My Children -->
+                    <section class="santa-panel" id="children-section">
+
+                        <div class="panel-heading">
+                            <h2>♧ My Children</h2>
+
+                            <button
+                                id="add-child-btn"
+                                class="primary-btn"
+                                type="button">
+                                + Add Child
+                            </button>
+                        </div>
+
+                        <div id="children-grid" class="children-grid">
+                            <p>Loading children...</p>
+                        </div>
+
+                    </section>
+
+                    <!-- Recent Letters -->
+                    <section class="santa-panel" id="letters-section">
+
+                        <div class="panel-heading">
+                            <h2>✉ Recent Letters</h2>
+                            <a href="#letters-section">View All →</a>
+                        </div>
+
+                        <div id="recent-letters">
+                            <div class="empty-santa-state">
+                                <span>💌</span>
+                                <p>No letters received yet.</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Right Column -->
+                <div class="dashboard-column">
+
+                    <!-- Gift Progress -->
+                    <section class="santa-panel progress-panel">
+
+                        <div class="panel-heading">
+                            <h2>🎁 Gift Progress</h2>
+                        </div>
+
+                        <div class="progress-track">
+                            <div id="progress-bar"></div>
+                        </div>
+
+                        <div class="progress-row">
+                            <span>✓ Purchased</span>
+                            <strong id="purchased-label">0</strong>
+                        </div>
+
+                        <div class="progress-row">
+                            <span>🎁 Still to Buy</span>
+                            <strong id="remaining-label">0</strong>
+                        </div>
+
+                    </section>
+
+                    <!-- North Pole Mailbox -->
+                    <section class="mailbox-panel">
+                        <div class="mailbox-copy">
+                            <span class="mailbox-sparkle">✧</span>
+                            <h2>Need to add a<br>new letter?</h2>
+
+                            <p>
+                                Head to the North Pole mailbox
+                                to write another letter to Santa!
+                            </p>
+
+                            <button class="mailbox-button" type="button"
+                                id="write-letter-btn">
+                                Write a Letter to Santa →
+                            </button>
+                        </div>
+
+                        <div class="mailbox-art" aria-hidden="true">
+                            📮
+                            <span>❄ ❄</span>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+            <!-- Existing Gift Lists -->
+            <section class="santa-panel gift-lists-panel"
+                     id="gift-lists-section">
+
+                <div class="panel-heading">
+                    <h2>🎁 Gift Lists</h2>
+                    <button
+                        id="create-wishlist-btn"
+                        class="primary-btn"
+                        type="button">
+                        + Create Gift List
                     </button>
                 </div>
 
-                <div id="children-grid" class="children-grid">
-                    <p>Loading children...</p>
+                <div id="wishlist-grid" class="wishlist-grid">
+                    <div class="empty-wishlist">
+                        <h4>No gift lists yet</h4>
+                        <p>Your saved gift lists will appear here.</p>
+                    </div>
                 </div>
+
             </section>
 
-
         </main>
-
     </div>
 
-        <!-- Create Wishlist Modal -->
-        <div id="wishlist-modal" class="modal-overlay" hidden>
-            <div class="modal-content">
-                <h2>Create a Wishlist</h2>
-                <p>Start a new collection of your favorite finds.</p>
+    <!-- Create Wishlist Modal -->
+    <div id="wishlist-modal" class="modal-overlay" hidden>
+        <div class="modal-content">
+            <h2>Create a Gift List</h2>
+            <p>Organize Christmas gift requests.</p>
 
-                <form id="wishlist-form">
-                    <label for="wishlist-name">Wishlist Name</label>
-                    <input
-                        type="text"
-                        id="wishlist-name"
-                        placeholder="e.g. Christmas Wishlist"
-                        maxlength="100"
-                        required
-                    >
+            <form id="wishlist-form">
+                <label for="wishlist-name">List Name</label>
+                <input
+                    type="text"
+                    id="wishlist-name"
+                    placeholder="e.g. Emma's Christmas List"
+                    maxlength="100"
+                    required
+                >
 
-                    <label for="wishlist-description">Description</label>
-                    <textarea
-                        id="wishlist-description"
-                        placeholder="What's this wishlist for?"
-                        rows="3"
-                    ></textarea>
+                <label for="wishlist-description">Description</label>
+                <textarea
+                    id="wishlist-description"
+                    rows="3"
+                    placeholder="Description (optional)"
+                ></textarea>
 
-                    <p id="wishlist-message" role="status"></p>
+                <p id="wishlist-message" role="status"></p>
 
-                    <div class="modal-actions">
-                        <button type="button" id="cancel-wishlist-btn"
-                                class="secondary-btn">
-                            Cancel
-                        </button>
+                <div class="modal-actions">
+                    <button
+                        type="button"
+                        id="cancel-wishlist-btn"
+                        class="secondary-btn">
+                        Cancel
+                    </button>
 
-                        <button type="submit" id="save-wishlist-btn"
-                                class="primary-btn">
-                            Create Wishlist
-                        </button>
-                    </div>
-                </form>
-            </div>
+                    <button
+                        type="submit"
+                        id="save-wishlist-btn"
+                        class="primary-btn">
+                        Create Gift List
+                    </button>
+                </div>
+            </form>
         </div>
+    </div>
 
+    <!-- Add Child Modal -->
+    <div id="child-modal" class="modal-overlay" hidden>
+        <div class="modal-content">
+            <h2>Add a Child</h2>
+            <p>Create a profile for your child'xs Santa letters.</p>
 
-        <!-- Add Child Modal -->
-        <div id="child-modal" class="modal-overlay" hidden>
-            <div class="modal-content">
-                <h2>Add a Child</h2>
-                <p>Create a profile for your child's Santa letters.</p>
+            <form id="child-form">
+                <label for="child-name">First Name</label>
+                <input
+                    type="text"
+                    id="child-name"
+                    maxlength="50"
+                    required
+                >
 
-                <form id="child-form">
-                    <label for="child-name">First Name</label>
-                    <input
-                        type="text"
-                        id="child-name"
-                        maxlength="50"
-                        required
-                    >
+                <label for="child-age">Age (Optional)</label>
+                <input
+                    type="number"
+                    id="child-age"
+                    min="1"
+                    max="17"
+                >
 
-                    <label for="child-age">Age (Optional)</label>
-                    <input
-                        type="number"
-                        id="child-age"
-                        min="1"
-                        max="17"
-                    >
+                <p id="child-message" role="status"></p>
 
-                    <p id="child-message" role="status"></p>
+                <div class="modal-actions">
+                    <button
+                        type="button"
+                        id="cancel-child-btn"
+                        class="secondary-btn">
+                        Cancel
+                    </button>
 
-                    <div class="modal-actions">
-                        <button type="button" id="cancel-child-btn"
-                            class="secondary-btn">
-                            Cancel
-                        </button>
-
-                        <button type="submit" id="save-child-btn"
-                            class="primary-btn">
-                            Add Child
-                        </button>
-                    </div>
-                </form>
-            </div>
+                    <button
+                        type="submit"
+                        id="save-child-btn"
+                        class="primary-btn">
+                        Add Child
+                    </button>
+                </div>
+            </form>
         </div>
+    </div>
 
-
-
-    <!-- Supabase JavaScript Library -->
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- Supabase Configuration -->
     <script src="js/supabase.js"></script>
     <script src="js/script.js"></script>
 
 </body>
 </html>
+
 
