@@ -891,16 +891,9 @@ async function loadRecentLetters() {
         date.textContent = new Date(letter.created_at)
             .toLocaleDateString();
 
-        const status = document.createElement("span");
-        status.className = "letter-status";
-        status.textContent =
-            letter.status === "completed"
-                ? "Reply Ready"
-                : letter.status === "failed"
-                ? "Processing Failed"
-                : "Awaiting Santa's Reply";
 
-        card.append(title, date, status);
+
+        card.append(title, date,);
         lettersContainer.appendChild(card);
     });
 }
@@ -979,6 +972,35 @@ async function loadLetterDetails() {
 
     document.title =
         `${child.first_name}'s Letter | Letters to Santa`;
+
+    const deleteButton = document.getElementById("delete-letter-btn");
+    const deleteStatus = document.getElementById("delete-letter-status");
+
+    deleteButton.hidden = false;
+
+    deleteButton.addEventListener("click", async () => {
+        if (deleteButton.disabled) return;
+
+        const confirmed = window.confirm(
+            "Permanently delete this letter and its associated gift requests?"
+        );
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+        deleteStatus.textContent = "Deleting letter…";
+
+        try {
+            const { error } = await supabaseClient.rpc("delete_santa_letter", {
+                target_letter_id: String(letter.letter_id)
+            });
+
+            if (error) throw error;
+            window.location.replace("all-letters.html");
+        } catch {
+            deleteStatus.textContent = "Could not delete this letter. Please try again.";
+            deleteButton.disabled = false;
+        }
+    });
 }
 
 if (document.getElementById("letter-details-title")) {
