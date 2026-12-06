@@ -13,12 +13,10 @@
 
     --red: #891C21;
     --dark-red: #71151B;
-    --light-red: #A83C40;
     --green: #426536;
     --gold: #D6A858;
 
     --brown: #6B5143;
-    --brown-hover: #513B30;
     --sidebar: #EAE1D7;
     --active: #D9C9BA;
     --danger: #A4544A;
@@ -60,31 +58,71 @@ button {
     display: flex;
     justify-content: center;
     align-items: center;
+    background: var(--background);
+    padding: 30px 20px;
 }
 
 .auth-container {
     width: 100%;
-    max-width: 420px;
-    padding: 20px;
+    max-width: 440px;
 }
 
 .auth-card {
-    background: var(--white);
+    background: var(--cream);
     padding: 40px;
-    border-radius: 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
     box-shadow: 0 8px 30px rgba(73, 58, 50, 0.08);
 }
 
-.auth-card h1 {
+.auth-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 160px;
+    margin: 0 auto 30px;
+    padding: 15px 12px;
+    background: #FFF0D8;
+    color: var(--red);
+    border: 3px dashed #CB9B79;
+    border-radius: 8px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    line-height: 1.1;
     text-align: center;
-    font-size: 28px;
+    transform: rotate(-4deg);
+}
+
+.auth-logo strong {
+    font-size: 38px;
+}
+
+.auth-logo .logo-small {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.auth-logo .logo-stamp {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.auth-card h1 {
     margin: 0 0 10px;
+    color: var(--dark-red);
+    font-family: Georgia, serif;
+    font-size: 36px;
+    text-align: center;
 }
 
 .auth-subtitle {
-    text-align: center;
     color: var(--muted);
-    margin-bottom: 30px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 30px;
 }
 
 .auth-card form {
@@ -94,15 +132,18 @@ button {
 }
 
 .auth-card label {
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
 }
 
 .auth-card input {
     width: 100%;
-    padding: 13px;
+    padding: 13px 15px;
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -116,15 +157,17 @@ button {
 .auth-card button {
     margin-top: 12px;
     padding: 14px;
-    background: var(--brown);
+    background: var(--red);
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s ease;
 }
 
 .auth-card button:hover {
-    background: var(--brown-hover);
+    background: var(--dark-red);
 }
 
 .auth-card button:disabled {
@@ -139,7 +182,7 @@ button {
 }
 
 .auth-footer a {
-    color: var(--brown);
+    color: var(--dark-red);
     font-weight: 600;
 }
 
@@ -155,6 +198,7 @@ button {
 }
 
 .forgot-password a:hover {
+    color: var(--dark-red);
     text-decoration: underline;
 }
 
@@ -163,6 +207,7 @@ button {
 #reset-message {
     text-align: center;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 
