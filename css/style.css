@@ -1319,3 +1319,25 @@ a.recent-letter-card:hover {
     border: 1px solid #d9cbbb;
     color: var(--dark-red);
 }
+
+
+/* Gift shopping links */
+
+.gift-shopping-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 12px;
+}
+
+.gift-shopping-links a {
+    color: var(--dark-red);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.gift-shopping-links a:hover {
+    opacity: 0.7;
+}
