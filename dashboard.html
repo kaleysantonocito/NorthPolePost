@@ -202,30 +202,24 @@
                 </div>
             </div>
 
-            <!-- Existing Gift Lists -->
+            
+            <!-- Gift List -->
             <section class="santa-panel gift-lists-panel"
-                     id="gift-lists-section">
+                    id="gift-lists-section">
 
                 <div class="panel-heading">
-                    <h2>🎁 Gift Lists</h2>
-                    <button
-                        id="create-wishlist-btn"
-                        class="primary-btn"
-                        type="button">
-                        + Create Gift List
-                    </button>
+                    <h2>🎁 Gift List</h2>
+
+                    <a href="gift-lists.html" class="gift-list-link">
+                        View All →
+                    </a>
                 </div>
 
-                <div id="sample-letter-gifts" class="wishlist-grid" hidden></div>
-
-                <div id="wishlist-grid" class="wishlist-grid">
-                    <div class="empty-wishlist">
-                        <h4>No gift lists yet</h4>
-                        <p>Your saved gift lists will appear here.</p>
-                    </div>
-                </div>
+                <!-- Gifts loaded from Supabase -->
+                <div id="dashboard-gifts" class="wishlist-grid"></div>
 
             </section>
+
 
         </main>
     </div>

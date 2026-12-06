@@ -784,16 +784,78 @@ if (santaLetterForm) {
                 throw new Error("Unable to verify child profile.");
             }
 
-            // Save letter to Supabase
-            const { error } = await supabaseClient
+            
+            // Save letter to Supabase and get its ID
+            const { data: savedLetter, error } = await supabaseClient
                 .from("santa_letters")
                 .insert({
                     child_id: child.child_id,
                     letter_text: letterText,
                     status: "pending"
-                });
+                })
+                .select("letter_id, child_id")
+                .single();
 
             if (error) throw error;
+
+            console.log("Saved letter:", savedLetter);
+
+
+            // Send the saved letter to Gemini
+            const { data: aiResult, error: aiError } =
+                await supabaseClient.functions.invoke("santa-ai", {
+                    body: {
+                        letter: letterText
+                    }
+                });
+
+            if (aiError) {
+                console.error("Gemini error:", aiError);
+                message.textContent =
+                    "Your letter was saved, but the gift requests couldn't be processed.";
+                return;
+            }
+
+            // Display extracted gifts in the console for testing
+            console.log("Letter ID:", savedLetter.letter_id);
+            console.log("Child ID:", savedLetter.child_id);
+            console.log("Extracted gifts:", aiResult.gifts);
+
+
+            // Save Gemini's extracted gifts to Supabase
+            if (!Array.isArray(aiResult?.gifts)) {
+                message.textContent =
+                    "Your letter was saved, but the gift list could not be processed.";
+                return;
+            }
+
+            const giftsToSave = [...new Map(
+                aiResult.gifts
+                    .filter(gift => typeof gift === "string")
+                    .map(gift => gift.trim())
+                    .filter(Boolean)
+                    .map(gift => [gift.toLowerCase(), gift])
+            ).values()].map(gift => ({
+                child_id: savedLetter.child_id,
+                letter_id: savedLetter.letter_id,
+                gift_name: gift
+            }));
+
+            if (giftsToSave.length > 0) {
+                const { error: giftError } = await supabaseClient
+                    .from("gift_requests")
+                    .insert(giftsToSave);
+
+                if (giftError) {
+                    console.error("Error saving gifts:", giftError);
+                    message.textContent =
+                        "Your letter was saved, but its gifts could not be saved.";
+                    return;
+                }
+            }
+
+            console.log("Gifts saved to Supabase:", giftsToSave);
+
 
             // Success
             message.textContent =
@@ -1329,3 +1391,107 @@ async function loadChildDetails() {
     if (document.getElementById("child-details-name")) {
         loadChildDetails();
     }
+
+
+
+/* ==========================================
+   DASHBOARD — GIFT REQUESTS
+========================================== */
+
+async function loadDashboardGifts() {
+    const container = document.getElementById("dashboard-gifts");
+    if (!container) return;
+
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    // Get this parent's children
+    const { data: children, error: childrenError } =
+        await supabaseClient
+            .from("children")
+            .select("child_id, first_name")
+            .eq("parent_id", user.id);
+
+    if (childrenError) {
+        console.error(childrenError);
+        container.textContent = "Unable to load gifts.";
+        return;
+    }
+
+    if (children.length === 0) {
+        container.textContent = "No gift requests yet.";
+        return;
+    }
+
+    // Get gifts belonging to these children
+    const childIds = children.map(child => child.child_id);
+
+    const { data: gifts, error: giftsError } =
+        await supabaseClient
+            .from("gift_requests")
+            .select("gift_id, child_id, gift_name, purchased")
+            .in("child_id", childIds)
+            .order("created_at", { ascending: false });
+
+    if (giftsError) {
+        console.error(giftsError);
+        container.textContent = "Unable to load gifts.";
+        return;
+    }
+
+    container.replaceChildren();
+
+    if (gifts.length === 0) {
+        container.textContent = "No gift requests yet.";
+        return;
+    }
+
+    // Display each gift
+    gifts.forEach(gift => {
+        const child = children.find(c => c.child_id === gift.child_id);
+
+        const card = document.createElement("div");
+        card.className = "wishlist-card";
+
+        const title = document.createElement("h4");
+        title.textContent = gift.gift_name;
+
+        const childName = document.createElement("p");
+        childName.textContent = `For: ${child?.first_name || "Unknown"}`;
+
+        
+        // Create shopping links for this gift
+        const shoppingLinks = document.createElement("div");
+        shoppingLinks.className = "gift-shopping-links";
+
+        const query = encodeURIComponent(gift.gift_name);
+
+        const amazonLink = document.createElement("a");
+        amazonLink.href = `https://www.amazon.com/s?k=${query}`;
+        amazonLink.textContent = "Search Amazon";
+        amazonLink.target = "_blank";
+        amazonLink.rel = "noopener noreferrer";
+
+        const targetLink = document.createElement("a");
+        targetLink.href = `https://www.target.com/s?searchTerm=${query}`;
+        targetLink.textContent = "Search Target";
+        targetLink.target = "_blank";
+        targetLink.rel = "noopener noreferrer";
+
+        shoppingLinks.append(amazonLink, targetLink);
+
+        card.append(title, childName, shoppingLinks);
+        container.appendChild(card);
+
+            });
+        }
+
+        // Load gifts when dashboard opens
+        if (document.getElementById("dashboard-gifts")) {
+            loadDashboardGifts();
+}
