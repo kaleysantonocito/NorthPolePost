@@ -981,3 +981,99 @@ async function loadLetterDetails() {
 if (document.getElementById("letter-details-title")) {
     loadLetterDetails();
 }
+
+
+ // ==========================================
+ // ALL LETTERS PAGE
+ // ==========================================
+
+async function loadAllLetters() {
+    const lettersList = document.getElementById("all-letters-list");
+
+    // Only run on the All Letters page
+    if (!lettersList) return;
+
+    // Check logged-in parent
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    // Get this parent's children
+    const { data: children, error: childrenError } =
+        await supabaseClient
+            .from("children")
+            .select("child_id, first_name")
+            .eq("parent_id", user.id);
+
+    if (childrenError) {
+        console.error(childrenError);
+        lettersList.textContent = "Unable to load letters.";
+        return;
+    }
+
+    if (children.length === 0) {
+        lettersList.textContent = "No letters received yet.";
+        return;
+    }
+
+    // Get all letters for these children
+    const childIds = children.map(child => child.child_id);
+
+    const { data: letters, error } = await supabaseClient
+        .from("santa_letters")
+        .select("letter_id, child_id, created_at")
+        .in("child_id", childIds)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        lettersList.textContent = "Unable to load letters.";
+        return;
+    }
+
+    // Display actual number of letters
+    const lettersCount = document.getElementById("all-letters-count");
+    lettersCount.textContent =
+        `${letters.length} ${letters.length === 1 ? "letter" : "letters"}`;
+
+    // Clear existing content
+    lettersList.replaceChildren();
+
+    if (letters.length === 0) {
+        lettersList.textContent = "No letters received yet.";
+        return;
+    }
+
+    // Create clickable letter cards
+    letters.forEach(letter => {
+        const child = children.find(c => c.child_id === letter.child_id);
+
+        const card = document.createElement("a");
+        card.className = "recent-letter-card";
+        card.href = `letter-details.html?id=${letter.letter_id}`;
+
+        const title = document.createElement("h4");
+        title.textContent =
+            `${child?.first_name || "Child"}'s Letter to Santa`;
+
+        const date = document.createElement("p");
+        date.textContent = new Date(letter.created_at)
+            .toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+        card.append(title, date);
+        lettersList.appendChild(card);
+    });
+}
+
+// Load letters when this page opens
+if (document.getElementById("all-letters-list")) {
+    loadAllLetters();
+}
