@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Details | Letters to Santa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="child-details-page" hidden>
+
+    <main class="north-pole-container">
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <header class="letter-header">
+            <p>NORTH POLE POST OFFICE</p>
+            <h1 id="child-details-name"></h1>
+            <p id="child-details-age"></p>
+        </header>
+
+        <!-- Child Information -->
+        <section class="child-info-section">
+            
+            <div class="all-letters-heading">
+                <h2>Child Information</h2>
+
+                <div class="child-actions">
+                    <button type="button" id="edit-child-btn">
+                        Edit Child
+                    </button>
+
+                    <button type="button" id="delete-child-btn">
+                        Delete Child
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="child-info-card">
+                <p><strong>Name:</strong> <span id="child-info-name"></span></p>
+                <p><strong>Age:</strong> <span id="child-info-age"></span></p>
+            </div>
+
+
+            <!-- Edit Child Form -->
+            <form id="edit-child-form" hidden>
+                <div class="edit-child-field">
+                    <label for="edit-child-name">Child's Name</label>
+                    <input type="text" id="edit-child-name" required maxlength="50">
+                </div>
+
+                <div class="edit-child-field">
+                    <label for="edit-child-age">Age</label>
+                    <input type="number" id="edit-child-age" min="1" max="17">
+                </div>
+
+                <div class="edit-child-actions">
+                    <button type="submit" id="save-child-btn">
+                        Save Changes
+                    </button>
+                    <button type="button" id="cancel-edit-child-btn">
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="edit-child-message" role="status"></p>
+            </form>
+
+        </section>
+
+        <!-- Child's Letters -->
+        <section class="child-letters-section">
+            <div class="all-letters-heading">
+                <h2>Letters to Santa</h2>
+                <span id="child-letters-count"></span>
+            </div>
+
+            <div id="child-letters-list"></div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

@@ -555,8 +555,11 @@ async function loadChildren() {
     }
 
     children.forEach((child) => {
-        const card = document.createElement("div");
+        
+        const card = document.createElement("a");
         card.className = "child-card";
+        card.href = `child-details.html?id=${child.child_id}`;
+
 
         const name = document.createElement("h4");
         name.textContent = child.first_name;
@@ -1076,4 +1079,194 @@ async function loadAllLetters() {
 // Load letters when this page opens
 if (document.getElementById("all-letters-list")) {
     loadAllLetters();
+}
+
+
+// ==========================================
+// CHILD DETAILS PAGE
+// ==========================================
+
+async function loadChildDetails() {
+    const childName = document.getElementById("child-details-name");
+
+    // Only run on the child details page
+    if (!childName) return;
+
+    // Check that the parent is logged in
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    // Get the selected child's ID from the URL
+    const params = new URLSearchParams(window.location.search);
+    const childId = params.get("id");
+
+    document.body.hidden = false;
+
+    if (!childId || !/^\d+$/.test(childId)) {
+        childName.textContent = "Invalid child profile";
+        return;
+    }
+
+    // Retrieve this child from Supabase
+    const { data: child, error } = await supabaseClient
+        .from("children")
+        .select("child_id, first_name, age")
+        .eq("child_id", childId)
+        .eq("parent_id", user.id)
+        .maybeSingle();
+
+    if (error || !child) {
+        childName.textContent = "Child not found";
+        return;
+    }
+
+    // Display the child's information
+    childName.textContent = child.first_name;
+    document.getElementById("child-details-age").textContent =
+        child.age !== null ? `Age ${child.age}` : "";
+
+    document.getElementById("child-info-name").textContent =
+        child.first_name;
+
+    document.getElementById("child-info-age").textContent =
+        child.age !== null ? child.age : "Not provided";
+
+
+// Edit Child functionality
+const editButton = document.getElementById("edit-child-btn");
+const editForm = document.getElementById("edit-child-form");
+const cancelButton = document.getElementById("cancel-edit-child-btn");
+const nameInput = document.getElementById("edit-child-name");
+const ageInput = document.getElementById("edit-child-age");
+const editMessage = document.getElementById("edit-child-message");
+
+editButton.addEventListener("click", () => {
+    nameInput.value = child.first_name;
+    ageInput.value = child.age ?? "";
+    editMessage.textContent = "";
+    editForm.hidden = false;
+    editButton.hidden = true;
+});
+
+cancelButton.addEventListener("click", () => {
+    editForm.hidden = true;
+    editButton.hidden = false;
+});
+
+editForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const newName = nameInput.value.trim();
+    const newAge = ageInput.value === "" ? null : Number(ageInput.value);
+
+    if (!newName || (newAge !== null &&
+        (!Number.isInteger(newAge) || newAge < 1 || newAge > 17))) {
+        editMessage.textContent = "Please enter a valid name and age.";
+        return;
+    }
+
+    const saveButton = document.getElementById("save-child-btn");
+    saveButton.disabled = true;
+    editMessage.textContent = "Saving changes...";
+
+    const { data: updatedChild, error: updateError } = await supabaseClient
+        .from("children")
+        .update({
+            first_name: newName,
+            age: newAge
+        })
+        .eq("child_id", child.child_id)
+        .eq("parent_id", user.id)
+        .select("child_id, first_name, age")
+        .single();
+
+    saveButton.disabled = false;
+
+    if (updateError) {
+        console.error(updateError);
+        editMessage.textContent = "Unable to save changes.";
+        return;
+    }
+
+    // Update the information displayed on the page
+    child.first_name = updatedChild.first_name;
+    child.age = updatedChild.age;
+
+    childName.textContent = child.first_name;
+
+    document.getElementById("child-details-age").textContent =
+        child.age !== null ? `Age ${child.age}` : "";
+
+    document.getElementById("child-info-name").textContent =
+        child.first_name;
+
+    document.getElementById("child-info-age").textContent =
+        child.age !== null ? child.age : "Not provided";
+
+    // Update letter card titles to show the new name
+    document.querySelectorAll("#child-letters-list .recent-letter-card h4")
+        .forEach(title => {
+            title.textContent = `${child.first_name}'s Letter to Santa`;
+        });
+
+    editForm.hidden = true;
+    editButton.hidden = false;
+});
+
+    // Retrieve this child's letters
+    const { data: letters, error: lettersError } =
+        await supabaseClient
+            .from("santa_letters")
+            .select("letter_id, created_at")
+            .eq("child_id", child.child_id)
+            .order("created_at", { ascending: false });
+
+    const lettersList = document.getElementById("child-letters-list");
+
+    if (lettersError) {
+        console.error(lettersError);
+        lettersList.textContent = "Unable to load letters.";
+        return;
+    }
+
+    document.getElementById("child-letters-count").textContent =
+        `${letters.length} ${letters.length === 1 ? "letter" : "letters"}`;
+
+    lettersList.replaceChildren();
+
+    if (letters.length === 0) {
+        lettersList.textContent = "No letters submitted yet.";
+        return;
+    }
+
+    // Create clickable letter cards
+    letters.forEach(letter => {
+        const card = document.createElement("a");
+        card.className = "recent-letter-card";
+        card.href = `letter-details.html?id=${letter.letter_id}`;
+
+        const title = document.createElement("h4");
+        title.textContent = `${child.first_name}'s Letter to Santa`;
+
+        const date = document.createElement("p");
+        date.textContent = new Date(letter.created_at)
+            .toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+        card.append(title, date);
+        lettersList.appendChild(card);
+    });
+}
+
+// Run only on child-details.html
+if (document.getElementById("child-details-name")) {
+    loadChildDetails();
 }
