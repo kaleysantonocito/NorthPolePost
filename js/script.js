@@ -851,7 +851,7 @@ async function loadRecentLetters() {
         .in("child_id", childIds)
         .order("created_at", { ascending: false })
         .limit(5);
-        
+
     if (error) {
         console.error(error);
         lettersContainer.textContent = "Unable to load letters.";
@@ -876,8 +876,9 @@ async function loadRecentLetters() {
     letters.forEach(letter => {
         const child = children.find(c => c.child_id === letter.child_id);
 
-        const card = document.createElement("div");
+        const card = document.createElement("a");
         card.className = "recent-letter-card";
+        card.href = `letter-details.html?id=${letter.letter_id}`;
 
         const title = document.createElement("h4");
         title.textContent =
@@ -906,3 +907,77 @@ if (document.getElementById("recent-letters")) {
     loadRecentLetters();
 }
 
+
+ // ==========================================
+ // LETTER DETAILS PAGE
+ // ==========================================
+
+async function loadLetterDetails() {
+    const title = document.getElementById("letter-details-title");
+
+    if (!title) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const letterId = params.get("id");
+
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    document.body.hidden = false;
+
+    if (!letterId || !/^\d+$/.test(letterId)) {
+        title.textContent = "Invalid letter";
+        return;
+    }
+
+    const { data: letter, error } = await supabaseClient
+        .from("santa_letters")
+        .select("letter_id, child_id, letter_text, created_at")
+        .eq("letter_id", letterId)
+        .maybeSingle();
+
+    if (error || !letter) {
+        title.textContent = "Letter not found";
+        return;
+    }
+
+    const { data: child, error: childError } =
+        await supabaseClient
+        .from("children")
+        .select("first_name")
+        .eq("child_id", letter.child_id)
+        .eq("parent_id", user.id)
+        .maybeSingle();
+
+    if (childError || !child) {
+        title.textContent = "Letter not found";
+        return;
+    }
+
+    title.textContent = `${child.first_name}'s Letter to Santa`;
+
+    document.getElementById("letter-details-date").textContent =
+        new Date(letter.created_at).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+    document.getElementById("letter-details-text").textContent =
+        letter.letter_text;
+
+    document.getElementById("letter-details-signature").textContent =
+        child.first_name + " ❤️";
+
+    document.title =
+        `${child.first_name}'s Letter | Letters to Santa`;
+}
+
+if (document.getElementById("letter-details-title")) {
+    loadLetterDetails();
+}

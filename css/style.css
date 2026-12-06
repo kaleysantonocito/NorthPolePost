@@ -1143,3 +1143,15 @@ button:disabled {
     font-weight: 600;
 }
 
+
+a.recent-letter-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+a.recent-letter-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

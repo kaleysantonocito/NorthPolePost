@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="letter-page" hidden>
+    <main class="north-pole-container">
+        <a href="dashboard.html" class="back-link">Back to Dashboard</a>
+
+        <header class="letter-header">
+            <p>NORTH POLE POST OFFICE</p>
+            <h1 id="letter-details-title">Loading letter...</h1>
+            <p id="letter-details-date"></p>
+        </header>
+
+        <section class="letter-paper">
+            <h2 class="letter-section-title">Letter to Santa</h2>
+
+            <p class="letter-greeting">Dear Santa,</p>
+
+            <p id="letter-details-text" class="letter-body"></p>
+ 
+            <div class="letter-signoff">
+                <p>Sincerely,</p>
+                <span id="letter-details-signature"></span>
+            </div>
+        </section>
+
+        </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
