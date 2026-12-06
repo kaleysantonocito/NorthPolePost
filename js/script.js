@@ -1137,136 +1137,173 @@ async function loadChildDetails() {
         child.age !== null ? child.age : "Not provided";
 
 
-// Edit Child functionality
-const editButton = document.getElementById("edit-child-btn");
-const editForm = document.getElementById("edit-child-form");
-const cancelButton = document.getElementById("cancel-edit-child-btn");
-const nameInput = document.getElementById("edit-child-name");
-const ageInput = document.getElementById("edit-child-age");
-const editMessage = document.getElementById("edit-child-message");
+    // Edit Child functionality
+    const editButton = document.getElementById("edit-child-btn");
+    const editForm = document.getElementById("edit-child-form");
+    const cancelButton = document.getElementById("cancel-edit-child-btn");
+    const nameInput = document.getElementById("edit-child-name");
+    const ageInput = document.getElementById("edit-child-age");
+    const editMessage = document.getElementById("edit-child-message");
 
-editButton.addEventListener("click", () => {
-    nameInput.value = child.first_name;
-    ageInput.value = child.age ?? "";
-    editMessage.textContent = "";
-    editForm.hidden = false;
-    editButton.hidden = true;
-});
+    editButton.addEventListener("click", () => {
+        nameInput.value = child.first_name;
+        ageInput.value = child.age ?? "";
+        editMessage.textContent = "";
+        editForm.hidden = false;
+        editButton.hidden = true;
+    });
 
-cancelButton.addEventListener("click", () => {
-    editForm.hidden = true;
-    editButton.hidden = false;
-});
+    cancelButton.addEventListener("click", () => {
+        editForm.hidden = true;
+        editButton.hidden = false;
+    });
 
-editForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    editForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-    const newName = nameInput.value.trim();
-    const newAge = ageInput.value === "" ? null : Number(ageInput.value);
+        const newName = nameInput.value.trim();
+        const newAge = ageInput.value === "" ? null : Number(ageInput.value);
 
-    if (!newName || (newAge !== null &&
-        (!Number.isInteger(newAge) || newAge < 1 || newAge > 17))) {
-        editMessage.textContent = "Please enter a valid name and age.";
-        return;
-    }
+        if (!newName || (newAge !== null &&
+            (!Number.isInteger(newAge) || newAge < 1 || newAge > 17))) {
+            editMessage.textContent = "Please enter a valid name and age.";
+            return;
+        }
 
-    const saveButton = document.getElementById("save-child-btn");
-    saveButton.disabled = true;
-    editMessage.textContent = "Saving changes...";
+        const saveButton = document.getElementById("save-child-btn");
+        saveButton.disabled = true;
+        editMessage.textContent = "Saving changes...";
 
-    const { data: updatedChild, error: updateError } = await supabaseClient
-        .from("children")
-        .update({
-            first_name: newName,
-            age: newAge
-        })
-        .eq("child_id", child.child_id)
-        .eq("parent_id", user.id)
-        .select("child_id, first_name, age")
-        .single();
-
-    saveButton.disabled = false;
-
-    if (updateError) {
-        console.error(updateError);
-        editMessage.textContent = "Unable to save changes.";
-        return;
-    }
-
-    // Update the information displayed on the page
-    child.first_name = updatedChild.first_name;
-    child.age = updatedChild.age;
-
-    childName.textContent = child.first_name;
-
-    document.getElementById("child-details-age").textContent =
-        child.age !== null ? `Age ${child.age}` : "";
-
-    document.getElementById("child-info-name").textContent =
-        child.first_name;
-
-    document.getElementById("child-info-age").textContent =
-        child.age !== null ? child.age : "Not provided";
-
-    // Update letter card titles to show the new name
-    document.querySelectorAll("#child-letters-list .recent-letter-card h4")
-        .forEach(title => {
-            title.textContent = `${child.first_name}'s Letter to Santa`;
-        });
-
-    editForm.hidden = true;
-    editButton.hidden = false;
-});
-
-    // Retrieve this child's letters
-    const { data: letters, error: lettersError } =
-        await supabaseClient
-            .from("santa_letters")
-            .select("letter_id, created_at")
+        const { data: updatedChild, error: updateError } = await supabaseClient
+            .from("children")
+            .update({
+                first_name: newName,
+                age: newAge
+            })
             .eq("child_id", child.child_id)
-            .order("created_at", { ascending: false });
+            .eq("parent_id", user.id)
+            .select("child_id, first_name, age")
+            .single();
 
-    const lettersList = document.getElementById("child-letters-list");
+        saveButton.disabled = false;
 
-    if (lettersError) {
-        console.error(lettersError);
-        lettersList.textContent = "Unable to load letters.";
-        return;
-    }
+        if (updateError) {
+            console.error(updateError);
+            editMessage.textContent = "Unable to save changes.";
+            return;
+        }
 
-    document.getElementById("child-letters-count").textContent =
-        `${letters.length} ${letters.length === 1 ? "letter" : "letters"}`;
+        // Update the information displayed on the page
+        child.first_name = updatedChild.first_name;
+        child.age = updatedChild.age;
 
-    lettersList.replaceChildren();
+        childName.textContent = child.first_name;
 
-    if (letters.length === 0) {
-        lettersList.textContent = "No letters submitted yet.";
-        return;
-    }
+        document.getElementById("child-details-age").textContent =
+            child.age !== null ? `Age ${child.age}` : "";
 
-    // Create clickable letter cards
-    letters.forEach(letter => {
-        const card = document.createElement("a");
-        card.className = "recent-letter-card";
-        card.href = `letter-details.html?id=${letter.letter_id}`;
+        document.getElementById("child-info-name").textContent =
+            child.first_name;
 
-        const title = document.createElement("h4");
-        title.textContent = `${child.first_name}'s Letter to Santa`;
+        document.getElementById("child-info-age").textContent =
+            child.age !== null ? child.age : "Not provided";
 
-        const date = document.createElement("p");
-        date.textContent = new Date(letter.created_at)
-            .toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric"
+        // Update letter card titles to show the new name
+        document.querySelectorAll("#child-letters-list .recent-letter-card h4")
+            .forEach(title => {
+                title.textContent = `${child.first_name}'s Letter to Santa`;
             });
 
-        card.append(title, date);
-        lettersList.appendChild(card);
+        editForm.hidden = true;
+        editButton.hidden = false;
     });
-}
 
-// Run only on child-details.html
-if (document.getElementById("child-details-name")) {
-    loadChildDetails();
-}
+
+    // ==========================================
+    // DELETE CHILD
+    // ==========================================
+
+    const deleteButton = document.getElementById("delete-child-btn");
+
+    deleteButton.addEventListener("click", async () => {
+        const confirmed = window.confirm(
+            `Are you sure you want to delete ${child.first_name}'s profile?\n\n` +
+            "This will permanently delete their letters and associated gift lists. " +
+            "This action cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+
+        const { data: deletedChild, error: deleteError } = await supabaseClient
+            .from("children")
+            .delete()
+            .eq("child_id", child.child_id)
+            .eq("parent_id", user.id)
+            .select("child_id")
+            .maybeSingle();
+
+        if (deleteError || !deletedChild) {
+            console.error("Unable to delete child:", deleteError);
+            alert("Unable to delete this child. Please try again.");
+            deleteButton.disabled = false;
+            return;
+        }
+
+        window.location.href = "dashboard.html";
+    });
+
+
+        // Retrieve this child's letters
+        const { data: letters, error: lettersError } =
+            await supabaseClient
+                .from("santa_letters")
+                .select("letter_id, created_at")
+                .eq("child_id", child.child_id)
+                .order("created_at", { ascending: false });
+
+        const lettersList = document.getElementById("child-letters-list");
+
+        if (lettersError) {
+            console.error(lettersError);
+            lettersList.textContent = "Unable to load letters.";
+            return;
+        }
+
+        document.getElementById("child-letters-count").textContent =
+            `${letters.length} ${letters.length === 1 ? "letter" : "letters"}`;
+
+        lettersList.replaceChildren();
+
+        if (letters.length === 0) {
+            lettersList.textContent = "No letters submitted yet.";
+            return;
+        }
+
+        // Create clickable letter cards
+        letters.forEach(letter => {
+            const card = document.createElement("a");
+            card.className = "recent-letter-card";
+            card.href = `letter-details.html?id=${letter.letter_id}`;
+
+            const title = document.createElement("h4");
+            title.textContent = `${child.first_name}'s Letter to Santa`;
+
+            const date = document.createElement("p");
+            date.textContent = new Date(letter.created_at)
+                .toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                });
+
+            card.append(title, date);
+            lettersList.appendChild(card);
+        });
+    }
+
+    // Run only on child-details.html
+    if (document.getElementById("child-details-name")) {
+        loadChildDetails();
+    }
