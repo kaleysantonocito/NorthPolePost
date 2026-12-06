@@ -1365,6 +1365,47 @@ a.recent-letter-card:hover {
     color: var(--dark-red);
 }
 
+.parent-profile {
+    max-width: 38rem;
+}
+
+.parent-profile form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.parent-profile input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid #ddd1c2;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+.parent-profile button {
+    justify-self: start;
+}
+
+.parent-profile a {
+    color: var(--dark-red);
+}
+.profile-security {
+    margin-top: 1.25rem;
+}
+
+.profile-security .primary-btn {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: white;
+    text-decoration: none;
+}
+
+.parent-profile button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
 
 /* Gift shopping links */
 
