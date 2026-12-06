@@ -1427,3 +1427,61 @@ a.recent-letter-card:hover {
 .gift-shopping-links a:hover {
     opacity: 0.7;
 }
+.gift-groups {
+    display: grid;
+    gap: 1rem;
+}
+
+.child-gift-box {
+    background: #fffaf1;
+    border: 1px solid #e3d5c6;
+    border-radius: 1rem;
+}
+
+.child-gift-box h2 {
+    margin: 0.75rem 0 0.5rem;
+    color: var(--dark-red);
+}
+
+.gift-string-lights {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    height: 1rem;
+    border-top: 2px solid #4d6752;
+    border-radius: 50% 50% 0 0;
+}
+
+.gift-string-lights span {
+    width: 0.5rem;
+    height: 0.7rem;
+    border-radius: 25% 25% 60% 60%;
+    background: #c74451;
+}
+
+.gift-string-lights span:nth-child(3n + 2) {
+    background: #dca733;
+}
+
+.gift-string-lights span:nth-child(3n) {
+    background: #488763;
+}
+
+.gift-string-lights span:nth-child(even) {
+    transform: translateY(2px) rotate(12deg);
+}
+.gift-purchase-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    cursor: pointer;
+}
+
+.gift-purchased {
+    background-color: #f1f5e9;
+}
+
+.gift-purchased h4 {
+    text-decoration: line-through;
+}

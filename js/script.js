@@ -1399,7 +1399,8 @@ async function loadChildDetails() {
 ========================================== */
 
 async function loadDashboardGifts() {
-    const container = document.getElementById("dashboard-gifts");
+    const container = document.getElementById("all-gifts")
+        || document.getElementById("dashboard-gifts");
     if (!container) return;
 
     const { data: { user }, error: authError } =
@@ -1445,11 +1446,69 @@ async function loadDashboardGifts() {
     }
 
     container.replaceChildren();
+    const giftTotals = new Map();
 
-    if (gifts.length === 0) {
-        container.textContent = "No gift requests yet.";
-        return;
+    function updateGiftTotals() {
+        const purchased = gifts.filter(gift => gift.purchased).length;
+        const total = gifts.length;
+        const percent = total ? Math.round((purchased / total) * 100) : 0;
+
+        const dashboardValues = {
+            "gifts-count": total,
+            "purchased-count": purchased,
+            "purchased-label": purchased,
+            "remaining-label": total - purchased,
+            "progress-percent": `${percent}%`,
+            "progress-fraction": `${purchased} of ${total}`
+        };
+
+        for (const [id, value] of Object.entries(dashboardValues)) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        }
+
+        const progressBar = document.getElementById("progress-bar");
+        if (progressBar) progressBar.style.width = `${percent}%`;
+
+        for (const [childId, label] of giftTotals) {
+            const childGifts = gifts.filter(gift => gift.child_id === childId);
+            const bought = childGifts.filter(gift => gift.purchased).length;
+            label.textContent = `${bought} purchased · ${childGifts.length - bought} still to buy`;
+        }
     }
+    const giftBoxes = new Map();
+
+    for (const child of children) {
+        const box = document.createElement("section");
+        box.className = "santa-panel child-gift-box";
+
+        const lights = document.createElement("div");
+        lights.className = "gift-string-lights";
+        lights.setAttribute("aria-hidden", "true");
+
+        for (let bulb = 0; bulb < 12; bulb++) {
+            lights.append(document.createElement("span"));
+        }
+
+        const name = document.createElement("h2");
+        name.textContent = child.first_name;
+
+        const items = document.createElement("div");
+        items.className = "wishlist-grid";
+
+        if (!gifts.some(gift => gift.child_id === child.child_id)) {
+            const empty = document.createElement("p");
+            empty.textContent = "No gift requests yet.";
+            items.append(empty);
+        }
+
+        const totals = document.createElement("p");
+        giftTotals.set(child.child_id, totals);
+        box.append(lights, name, totals, items);
+        container.append(box);
+        giftBoxes.set(child.child_id, items);
+    }
+     updateGiftTotals();
 
     // Display each gift
     gifts.forEach(gift => {
@@ -1486,12 +1545,54 @@ async function loadDashboardGifts() {
         shoppingLinks.append(amazonLink, targetLink);
 
         card.append(title, childName, shoppingLinks);
-        container.appendChild(card);
+        if (container.id === "all-gifts") {
+            const label = document.createElement("label");
+            label.className = "gift-purchase-toggle";
 
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = Boolean(gift.purchased);
+            checkbox.setAttribute("aria-label", `Purchased: ${gift.gift_name}`);
+
+            const status = document.getElementById("gift-list-status");
+            card.classList.toggle("gift-purchased", checkbox.checked);
+
+            checkbox.addEventListener("change", async () => {
+                const purchased = checkbox.checked;
+                checkbox.disabled = true;
+                status.textContent = "Saving purchase status…";
+
+                try {
+                    const { data, error } = await supabaseClient
+                        .from("gift_requests")
+                        .update({ purchased })
+                        .eq("gift_id", gift.gift_id)
+                        .eq("child_id", gift.child_id)
+                        .select("purchased")
+                        .single();
+
+                    if (error) throw error;
+
+                    gift.purchased = data.purchased;
+                    updateGiftTotals();
+                    status.textContent = "Purchase status saved.";
+                } catch {
+                    status.textContent = "Could not save purchase status. Please try again.";
+                } finally {
+                    checkbox.checked = Boolean(gift.purchased);
+                    card.classList.toggle("gift-purchased", checkbox.checked);
+                    checkbox.disabled = false;
+                }
+            });
+
+            label.append(checkbox, " Purchased");
+            card.append(label);
+        }
+        giftBoxes.get(gift.child_id)?.append(card);
             });
         }
 
         // Load gifts when dashboard opens
-        if (document.getElementById("dashboard-gifts")) {
-            loadDashboardGifts();
+        if (document.getElementById("all-gifts") || document.getElementById("dashboard-gifts")) {
+        loadDashboardGifts();
 }
