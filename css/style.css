@@ -1499,3 +1499,92 @@ a.recent-letter-card:hover {
     outline: 2px solid var(--dark-red);
     outline-offset: 3px;
 }
+/* North Pole sign-in, signup, and password reset */
+.auth-page {
+    background:
+            radial-gradient(circle, #ffffffba 1px, transparent 2px)
+            0 0 / 37px 37px,
+            radial-gradient(circle, #ffffff70 1px, transparent 2px)
+            14px 19px / 59px 59px,
+            linear-gradient(150deg, #173c32, #285849);
+}
+
+.auth-page .auth-card {
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+    border: 1px solid #eadac6;
+    border-top: 8px solid transparent;
+    border-radius: 20px;
+    background:
+            linear-gradient(#fffaf0, #fffaf0) padding-box,
+            repeating-linear-gradient(
+                    135deg,
+                    #922d38 0 10px,
+                    #fffaf0 10px 20px,
+                    #39745c 20px 30px,
+                    #fffaf0 30px 40px
+            ) border-box;
+    box-shadow: 0 18px 45px #102b2480;
+}
+
+.auth-page .auth-logo {
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 9px #6d34201c;
+}
+
+.auth-page .auth-card h1 {
+    font-size: clamp(1.9rem, 7vw, 2.35rem);
+}
+
+.auth-page .auth-card input {
+    background: #fffdf8;
+}
+
+.auth-page .auth-card :focus-visible {
+    outline: 2px solid #35624d;
+    outline-offset: 3px;
+}
+
+/* North Pole sign-in, signup, and password reset */
+.auth-page {
+    background:
+            radial-gradient(circle, #ffffffba 1px, transparent 2px)
+            0 0 / 37px 37px,
+            radial-gradient(circle, #ffffff70 1px, transparent 2px)
+            14px 19px / 59px 59px,
+            linear-gradient(150deg, #173c32, #285849);
+}
+
+.auth-page .auth-card {
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+    border: 1px solid #eadac6;
+    border-top: 8px solid transparent;
+    border-radius: 20px;
+    background:
+            linear-gradient(#fffaf0, #fffaf0) padding-box,
+            repeating-linear-gradient(
+                    135deg,
+                    #922d38 0 10px,
+                    #fffaf0 10px 20px,
+                    #39745c 20px 30px,
+                    #fffaf0 30px 40px
+            ) border-box;
+    box-shadow: 0 18px 45px #102b2480;
+}
+
+.auth-page .auth-logo {
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 9px #6d34201c;
+}
+
+.auth-page .auth-card h1 {
+    font-size: clamp(1.9rem, 7vw, 2.35rem);
+}
+
+.auth-page .auth-card input {
+    background: #fffdf8;
+}
+
+.auth-page .auth-card :focus-visible {
+    outline: 2px solid #35624d;
+    outline-offset: 3px;
+}
