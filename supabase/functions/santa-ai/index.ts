@@ -63,7 +63,15 @@ Deno.serve(async (request) => {
                         "Return an empty gift array if there are no gift requests."
                     }] },
                     contents: [{ parts: [{ text: letter.trim() }] }],
-                    generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema }
+                    
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseJsonSchema: schema,
+                        thinkingConfig: {
+                            thinkingLevel: "minimal"
+                        }
+                    }
+
                 })
             }
         );
@@ -84,7 +92,18 @@ Deno.serve(async (request) => {
         const gifts = result.gifts.filter((gift: unknown): gift is string => typeof gift === "string")
             .map((gift: string) => gift.trim().slice(0, 100)).filter(Boolean);
         return send(200, { reply: result.reply.trim().slice(0, 600), gifts: [...new Set(gifts)].slice(0, 12) });
-    } catch {
-        return send(502, { error: "Could not process the letter. Refresh the dashboard to try again." });
-    }
+    } 
+  catch (error) {
+    console.error("Santa AI processing failed:", error);
+
+    const timedOut =
+        error instanceof Error && error.name === "TimeoutError";
+
+    return send(502, {
+        error: timedOut
+            ? "Santa's workshop took too long to respond."
+            : "Could not process the letter. Please try again."
+    });
+}
+
 });
