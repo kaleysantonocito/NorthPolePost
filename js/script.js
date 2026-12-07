@@ -206,7 +206,7 @@ async function loadWishlists() {
         return;
     }
 
-    
+
     wishlists.forEach((wishlist) => {
         // Create a clickable wishlist card
         const card = document.createElement("a");
@@ -555,7 +555,7 @@ async function loadChildren() {
     }
 
     children.forEach((child) => {
-        
+
         const card = document.createElement("a");
         card.className = "child-card";
         card.href = `child-details.html?id=${child.child_id}`;
@@ -657,9 +657,9 @@ if (document.body.classList.contains("letter-page")) {
 }
 
 
- // ==========================================
- // LOAD CHILDREN INTO LETTER DROPDOWN
- // ==========================================
+// ==========================================
+// LOAD CHILDREN INTO LETTER DROPDOWN
+// ==========================================
 
 const letterChildSelect = document.getElementById("letter-child");
 
@@ -736,9 +736,9 @@ if (childDropdown && letterSignature) {
 }
 
 
- // ==========================================
- // SEND LETTER TO SANTA
- // ==========================================
+// ==========================================
+// SEND LETTER TO SANTA
+// ==========================================
 
 const santaLetterForm = document.getElementById("santa-letter-form");
 
@@ -784,7 +784,7 @@ if (santaLetterForm) {
                 throw new Error("Unable to verify child profile.");
             }
 
-            
+
             // Save letter to Supabase and get its ID
             const { data: savedLetter, error } = await supabaseClient
                 .from("santa_letters")
@@ -966,9 +966,9 @@ if (document.getElementById("recent-letters")) {
 }
 
 
- // ==========================================
- // LETTER DETAILS PAGE
- // ==========================================
+// ==========================================
+// LETTER DETAILS PAGE
+// ==========================================
 
 async function loadLetterDetails() {
     const title = document.getElementById("letter-details-title");
@@ -1006,11 +1006,11 @@ async function loadLetterDetails() {
 
     const { data: child, error: childError } =
         await supabaseClient
-        .from("children")
-        .select("first_name")
-        .eq("child_id", letter.child_id)
-        .eq("parent_id", user.id)
-        .maybeSingle();
+            .from("children")
+            .select("first_name")
+            .eq("child_id", letter.child_id)
+            .eq("parent_id", user.id)
+            .maybeSingle();
 
     if (childError || !child) {
         title.textContent = "Letter not found";
@@ -1070,9 +1070,9 @@ if (document.getElementById("letter-details-title")) {
 }
 
 
- // ==========================================
- // ALL LETTERS PAGE
- // ==========================================
+// ==========================================
+// ALL LETTERS PAGE
+// ==========================================
 
 async function loadAllLetters() {
     const lettersList = document.getElementById("all-letters-list");
@@ -1081,7 +1081,7 @@ async function loadAllLetters() {
     if (!lettersList) return;
 
     // Check logged-in parent
-    const { data: { user }, error: authError } =
+    const {data: {user}, error: authError} =
         await supabaseClient.auth.getUser();
 
     if (authError || !user) {
@@ -1090,7 +1090,7 @@ async function loadAllLetters() {
     }
 
     // Get this parent's children
-    const { data: children, error: childrenError } =
+    const {data: children, error: childrenError} =
         await supabaseClient
             .from("children")
             .select("child_id, first_name")
@@ -1110,11 +1110,11 @@ async function loadAllLetters() {
     // Get all letters for these children
     const childIds = children.map(child => child.child_id);
 
-    const { data: letters, error } = await supabaseClient
+    const {data: letters, error} = await supabaseClient
         .from("santa_letters")
         .select("letter_id, child_id, created_at")
         .in("child_id", childIds)
-        .order("created_at", { ascending: false });
+        .order("created_at", {ascending: false});
 
     if (error) {
         console.error(error);
@@ -1136,28 +1136,79 @@ async function loadAllLetters() {
     }
 
     // Create clickable letter cards
-    letters.forEach(letter => {
-        const child = children.find(c => c.child_id === letter.child_id);
+    const lettersByChild = new Map();
 
-        const card = document.createElement("a");
-        card.className = "recent-letter-card";
-        card.href = `letter-details.html?id=${letter.letter_id}`;
+    for (const letter of letters) {
+        if (!lettersByChild.has(letter.child_id)) {
+            lettersByChild.set(letter.child_id, []);
+        }
+        lettersByChild.get(letter.child_id).push(letter);
+    }
 
-        const title = document.createElement("h4");
-        title.textContent =
-            `${child?.first_name || "Child"}'s Letter to Santa`;
+    const childrenById = new Map(
+        children.map(child => [child.child_id, child.first_name])
+    );
 
-        const date = document.createElement("p");
-        date.textContent = new Date(letter.created_at)
-            .toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric"
-            });
-
-        card.append(title, date);
-        lettersList.appendChild(card);
+    const formatDate = new Intl.DateTimeFormat("en-US", {
+        dateStyle: "long",
+        timeStyle: "short"
     });
+
+    for (const [childId, childLetters] of lettersByChild) {
+        const name = childrenById.get(childId) || "Child";
+        const count = childLetters.length;
+
+        const mailbox = document.createElement("section");
+        mailbox.className = "letter-mailbox";
+
+        const heading = document.createElement("h2");
+        heading.textContent = `${name} · ${count} ${count === 1 ? "letter" : "letters"}`;
+
+        const lights = document.createElement("div");
+        lights.className = "gift-string-lights mailbox-lights";
+        lights.setAttribute("aria-hidden", "true");
+
+        for (let bulb = 0; bulb < 6; bulb++) {
+            lights.append(document.createElement("span"));
+        }
+
+        const header = document.createElement("div");
+        header.className = "mailbox-heading";
+        header.append(heading, lights);
+
+        const cards = document.createElement("div");
+        cards.className = "mailbox-envelopes";
+
+        for (const letter of childLetters) {
+            const card = document.createElement("a");
+            card.className = "mailbox-envelope";
+            card.href = `letter-details.html?id=${encodeURIComponent(letter.letter_id)}`;
+
+            const icon = document.createElement("span");
+            icon.textContent = "✉";
+            icon.setAttribute("aria-hidden", "true");
+
+            const details = document.createElement("div");
+            const title = document.createElement("h3");
+            title.textContent = `${name}’s Letter to Santa`;
+
+            const date = document.createElement("time");
+            date.dateTime = letter.created_at;
+            date.textContent = formatDate.format(new Date(letter.created_at));
+
+            const arrow = document.createElement("span");
+            arrow.textContent = "›";
+            arrow.setAttribute("aria-hidden", "true");
+
+            details.append(title, date);
+            card.append(icon, details, arrow);
+            cards.append(card);
+        }
+
+        mailbox.append(header, cards);
+        lettersList.append(mailbox);
+    }
+
 }
 
 // Load letters when this page opens
@@ -1177,7 +1228,7 @@ async function loadChildDetails() {
     if (!childName) return;
 
     // Check that the parent is logged in
-    const { data: { user }, error: authError } =
+    const {data: {user}, error: authError} =
         await supabaseClient.auth.getUser();
 
     if (authError || !user) {
@@ -1197,7 +1248,7 @@ async function loadChildDetails() {
     }
 
     // Retrieve this child from Supabase
-    const { data: child, error } = await supabaseClient
+    const {data: child, error} = await supabaseClient
         .from("children")
         .select("child_id, first_name, age")
         .eq("child_id", childId)
@@ -1258,7 +1309,7 @@ async function loadChildDetails() {
         saveButton.disabled = true;
         editMessage.textContent = "Saving changes...";
 
-        const { data: updatedChild, error: updateError } = await supabaseClient
+        const {data: updatedChild, error: updateError} = await supabaseClient
             .from("children")
             .update({
                 first_name: newName,
@@ -1320,7 +1371,7 @@ async function loadChildDetails() {
 
         deleteButton.disabled = true;
 
-        const { data: deletedChild, error: deleteError } = await supabaseClient
+        const {data: deletedChild, error: deleteError} = await supabaseClient
             .from("children")
             .delete()
             .eq("child_id", child.child_id)
@@ -1339,58 +1390,58 @@ async function loadChildDetails() {
     });
 
 
-        // Retrieve this child's letters
-        const { data: letters, error: lettersError } =
-            await supabaseClient
-                .from("santa_letters")
-                .select("letter_id, created_at")
-                .eq("child_id", child.child_id)
-                .order("created_at", { ascending: false });
+    // Retrieve this child's letters
+    const {data: letters, error: lettersError} =
+        await supabaseClient
+            .from("santa_letters")
+            .select("letter_id, created_at")
+            .eq("child_id", child.child_id)
+            .order("created_at", {ascending: false});
 
-        const lettersList = document.getElementById("child-letters-list");
+    const lettersList = document.getElementById("child-letters-list");
 
-        if (lettersError) {
-            console.error(lettersError);
-            lettersList.textContent = "Unable to load letters.";
-            return;
-        }
-
-        document.getElementById("child-letters-count").textContent =
-            `${letters.length} ${letters.length === 1 ? "letter" : "letters"}`;
-
-        lettersList.replaceChildren();
-
-        if (letters.length === 0) {
-            lettersList.textContent = "No letters submitted yet.";
-            return;
-        }
-
-        // Create clickable letter cards
-        letters.forEach(letter => {
-            const card = document.createElement("a");
-            card.className = "recent-letter-card";
-            card.href = `letter-details.html?id=${letter.letter_id}`;
-
-            const title = document.createElement("h4");
-            title.textContent = `${child.first_name}'s Letter to Santa`;
-
-            const date = document.createElement("p");
-            date.textContent = new Date(letter.created_at)
-                .toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric"
-                });
-
-            card.append(title, date);
-            lettersList.appendChild(card);
-        });
+    if (lettersError) {
+        console.error(lettersError);
+        lettersList.textContent = "Unable to load letters.";
+        return;
     }
 
-    // Run only on child-details.html
-    if (document.getElementById("child-details-name")) {
-        loadChildDetails();
+    document.getElementById("child-letters-count").textContent =
+        `${letters.length} ${letters.length === 1 ? "letter" : "letters"}`;
+
+    lettersList.replaceChildren();
+
+    if (letters.length === 0) {
+        lettersList.textContent = "No letters submitted yet.";
+        return;
     }
+
+    // Create clickable letter cards
+    letters.forEach(letter => {
+        const card = document.createElement("a");
+        card.className = "recent-letter-card";
+        card.href = `letter-details.html?id=${letter.letter_id}`;
+
+        const title = document.createElement("h4");
+        title.textContent = `${child.first_name}'s Letter to Santa`;
+
+        const date = document.createElement("p");
+        date.textContent = new Date(letter.created_at)
+            .toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+        card.append(title, date);
+        lettersList.appendChild(card);
+    });
+}
+
+// Run only on child-details.html
+if (document.getElementById("child-details-name")) {
+    loadChildDetails();
+}
 
 /* ==========================================
    DASHBOARD — GIFT REQUESTS
@@ -1402,7 +1453,7 @@ async function loadDashboardGifts() {
 
     if (!container) return;
 
-    const { data: { user }, error: authError } =
+    const {data: {user}, error: authError} =
         await supabaseClient.auth.getUser();
 
     if (authError || !user) {
@@ -1411,7 +1462,7 @@ async function loadDashboardGifts() {
     }
 
     // Get this parent's children
-    const { data: children, error: childrenError } =
+    const {data: children, error: childrenError} =
         await supabaseClient
             .from("children")
             .select("child_id, first_name")
@@ -1431,12 +1482,12 @@ async function loadDashboardGifts() {
     // Get gifts belonging to these children
     const childIds = children.map(child => child.child_id);
 
-    const { data: gifts, error: giftsError } =
+    const {data: gifts, error: giftsError} =
         await supabaseClient
             .from("gift_requests")
             .select("gift_id, child_id, gift_name, purchased")
             .in("child_id", childIds)
-            .order("created_at", { ascending: false });
+            .order("created_at", {ascending: false});
 
     if (giftsError) {
         console.error(giftsError);
@@ -1592,9 +1643,9 @@ async function loadDashboardGifts() {
             }
 
             try {
-                const { data, error } = await supabaseClient
+                const {data, error} = await supabaseClient
                     .from("gift_requests")
-                    .update({ purchased })
+                    .update({purchased})
                     .eq("gift_id", gift.gift_id)
                     .eq("child_id", gift.child_id)
                     .select("purchased")
