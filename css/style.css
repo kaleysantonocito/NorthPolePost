@@ -1725,11 +1725,17 @@ a.recent-letter-card:hover {
     outline: 2px solid var(--dark-red);
     outline-offset: 2px;
 }
+#progress-circle {
+    --gift-progress: 0%;
+    background: conic-gradient(
+            var(--red) 0% var(--gift-progress, 0%),
+            #e8ddd2 var(--gift-progress, 0%) 100%
+    );
+}
 
 
 /* ==========================================
    LANDING PAGE
-========================================== */
 
 .landing-page {
     background: var(--background);
