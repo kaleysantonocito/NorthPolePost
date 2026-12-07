@@ -1485,3 +1485,17 @@ a.recent-letter-card:hover {
 .gift-purchased h4 {
     text-decoration: line-through;
 }
+
+.santa-page .children-grid a.child-card {
+    color: var(--dark-red);
+    text-decoration: none;
+}
+
+.santa-page .children-grid .child-card p {
+    color: var(--muted);
+}
+
+.santa-page .children-grid a.child-card:focus-visible {
+    outline: 2px solid var(--dark-red);
+    outline-offset: 3px;
+}
