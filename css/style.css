@@ -574,6 +574,7 @@ button:disabled {
 
 .santa-dashboard-grid {
     display: grid;
+    align-items: stretch;
     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 25px;
 }
@@ -772,29 +773,27 @@ button:disabled {
 ========================================== */
 
 .mailbox-panel {
-    min-height: 265px;
-    display: flex;
-    flex-wrap: wrap;
     min-width: 0;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
+    min-height: 265px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
     padding: 28px;
-    background: linear-gradient(
-        120deg,
-        #F8E9DF,
-        #F4D9D0
-    );
+    background: linear-gradient(120deg, #F8E9DF, #F4D9D0);
     border: 1px solid var(--border);
     border-radius: 17px;
-    overflow: hidden;
 }
 
+
 .mailbox-copy {
-    position: relative;
-    z-index: 1;
-    flex: 1;
+    flex: 1 1 260px;
+    min-width: 0;
+    align-self: flex-start;
 }
+
+
 
 .mailbox-sparkle {
     color: var(--gold);
@@ -814,15 +813,22 @@ button:disabled {
     line-height: 1.6;
 }
 
+
 .mailbox-button {
+    display: inline-block;
+    max-width: 100%;
     margin-top: 10px;
+    padding: 14px 20px;
     background: var(--red);
     color: white;
     border: none;
     border-radius: 30px;
-    padding: 14px 20px;
     font-size: 14px;
     font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .mailbox-button:hover {
@@ -830,16 +836,60 @@ button:disabled {
 }
 
 .mailbox-art {
-    flex-shrink: 0;
-    font-size: 75px;
+    flex: 0 0 auto;
+    font-size: 65px;
     text-align: center;
 }
+
 
 .mailbox-art span {
     display: block;
     font-size: 18px;
 }
 
+.mailbox-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+}
+
+.santa-note {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px dashed #CB9B79;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.santa-note-kicker {
+    font-size: 11px !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--dark-red) !important;
+    margin: 0 0 12px !important;
+}
+
+.santa-note h3 {
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: var(--dark-red);
+}
+
+.santa-note p {
+    margin: 0 0 12px;
+    line-height: 1.6;
+}
+
+.santa-note .santa-signoff {
+    margin-bottom: 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--dark-red);
+    font-weight: bold;
+}
 
 /* ==========================================
    WISHLIST & GIFT LIST CARDS

@@ -81,7 +81,18 @@ Deno.serve(async (request) => {
 
         const data = await aiResponse.json();
         const candidate = data.candidates?.[0];
-        if (candidate?.finishReason !== "STOP") throw new Error("Incomplete response.");
+        
+        if (candidate?.finishReason !== "STOP") {
+            console.error(
+                "Gemini stopped with reason:",
+                candidate?.finishReason,
+                "Usage:",
+                data.usageMetadata
+            );
+
+            throw new Error("Incomplete response.");
+        }
+
         const text = candidate.content.parts.filter((part: { thought?: boolean; text?: string }) => !part.thought)
             .map((part: { thought?: boolean; text?: string }) => part.text ?? "").join("");
         const result = JSON.parse(text);
