@@ -910,12 +910,12 @@ async function loadRecentLetters() {
     }
 
     // Get letters belonging to those children
-    const { data: letters, error } = await supabaseClient
+    const { data: letters, count, error } = await supabaseClient
         .from("santa_letters")
-        .select("letter_id, child_id, status, created_at")
+        .select("letter_id, child_id, status, created_at", { count: "exact" })
         .in("child_id", childIds)
         .order("created_at", { ascending: false })
-        .limit(5);
+        .limit(3);
 
     if (error) {
         console.error(error);
@@ -927,7 +927,7 @@ async function loadRecentLetters() {
     const lettersCount = document.getElementById("letters-count");
 
     if (lettersCount) {
-        lettersCount.textContent = letters.length;
+        lettersCount.textContent = count ?? letters.length;
     }
 
     lettersContainer.replaceChildren();
