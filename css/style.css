@@ -1591,3 +1591,87 @@ a.recent-letter-card:hover {
     outline: 2px solid #35624d;
     outline-offset: 3px;
 }
+.mailbox-toolbar,
+.mailbox-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.mailbox-toolbar {
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.mailbox-write {
+    display: inline-block;
+    text-decoration: none;
+}
+
+#all-letters-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.letter-mailbox {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #dfcdb6;
+    border-radius: 1rem;
+    background: #fffaf1;
+}
+
+.mailbox-heading {
+    margin-bottom: 1rem;
+}
+
+.mailbox-heading h2 {
+    margin: 0;
+    color: var(--dark-red);
+    font-family: Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+.mailbox-lights {
+    width: min(100%, 12rem);
+}
+
+.mailbox-envelopes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.75rem;
+}
+
+.mailbox-envelope {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 0.9rem 0.9rem 1.3rem;
+    border: 1px solid #e1cdb4;
+    border-radius: 0.65rem;
+    background:
+            repeating-linear-gradient(135deg, #9f2937 0 6px, #fff4e2 6px 12px)
+            left / 8px 100% no-repeat,
+            #fff8eb;
+    color: var(--dark-red);
+    text-decoration: none;
+}
+
+.mailbox-envelope h3 {
+    margin: 0 0 0.3rem;
+    font-family: Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+.mailbox-envelope time {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.mailbox-envelope:hover,
+.mailbox-envelope:focus-visible {
+    outline: 2px solid var(--dark-red);
+    outline-offset: 2px;
+}
