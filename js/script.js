@@ -1525,8 +1525,12 @@ async function loadDashboardGifts() {
 
         if (progressBar) {
             progressBar.style.width = `${percent}%`;
-        }
 
+        }
+        const progressCircle = document.getElementById("progress-circle");
+        if (progressCircle) {
+            progressCircle.style.setProperty("--gift-progress", `${percent}%`);
+        }
         for (const [childId, label] of giftTotals) {
             const childGifts = gifts.filter(
                 gift => gift.child_id === childId
