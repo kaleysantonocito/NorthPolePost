@@ -558,6 +558,9 @@ async function loadChildren() {
 
         const card = document.createElement("a");
         card.className = "child-card";
+        const avatars = ["🎄", "🦌", "⛄", "🍪", "🎁", "🔔"];
+        const avatar = avatars[Number(child.child_id) % avatars.length];
+        card.style.setProperty("--child-avatar", `"${avatar}"`);
         card.href = `child-details.html?id=${child.child_id}`;
 
 
@@ -1540,8 +1543,10 @@ async function loadDashboardGifts() {
                 gift => gift.purchased
             ).length;
 
+            const count = childGifts.length;
+            const giftLabel = count === 1 ? "gift" : "gifts";
             label.textContent =
-                `${bought} purchased · ${childGifts.length - bought} still to buy`;
+                `${count} ${giftLabel} · ${bought} purchased · ${count - bought} still to buy`;
         }
     }
 
