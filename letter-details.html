@@ -22,14 +22,38 @@
 
             <p id="letter-details-text" class="letter-body"></p>
  
+            
             <div class="letter-signoff">
                 <p>Sincerely,</p>
                 <span id="letter-details-signature"></span>
             </div>
-            <button id="delete-letter-btn" class="secondary-btn" type="button" hidden>
-                Delete Letter
-            </button>
-            <p id="delete-letter-status" role="status"></p>
+            </section>
+
+            <div class="letter-archive-actions">
+                <button id="delete-letter-btn" class="secondary-btn" type="button" hidden>
+                    ✉️ Send to North Pole Archives
+                </button>
+                <p id="delete-letter-status" role="status"></p>
+            </div>
+
+
+        </section>
+
+        <!-- Reply From Santa -->
+        <section id="santa-reply-section" class="santa-reply-panel" hidden>
+
+            <div class="santa-reply-heading">
+                <span>🎅✉️</span>
+                <div>
+                    <p>OFFICIAL NORTH POLE CORRESPONDENCE</p>
+                    <h2>Reply from Santa</h2>
+                </div>
+            </div>
+
+            <div class="santa-reply-paper">
+                <p id="santa-reply-text"></p>
+                <p class="santa-reply-signature">With love, Santa 🎅</p>
+            </div>
 
         </section>
 

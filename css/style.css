@@ -2016,8 +2016,130 @@ a.recent-letter-card:hover {
     align-items: start;
 }
 
-@media (max-width: 700px) {
-    #dashboard-gifts {
-        grid-template-columns: 1fr;
-    }
+/* ==========================================
+   REPLY FROM SANTA
+========================================== */
+
+.santa-reply-panel {
+    margin: 35px auto 60px;
+    padding: 30px;
+    background: #f8e8e2;
+    border: 2px dashed #c99886;
+    border-radius: 16px;
+    max-width: 900px;
 }
+
+.santa-reply-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.santa-reply-heading > span {
+    font-size: 34px;
+}
+
+.santa-reply-heading p {
+    margin: 0 0 6px;
+    color: #9a5c51;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.santa-reply-heading h2 {
+    margin: 0;
+    color: #811b27;
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.santa-reply-paper {
+    background: #fffaf4;
+    border: 1px solid #e7d9c7;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(80, 40, 30, 0.05);
+}
+
+#santa-reply-text {
+    margin: 0;
+    color: #44352f;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.santa-reply-signature {
+    margin: 28px 0 0;
+    color: #811b27;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-style: italic;
+}
+
+
+/* ==========================================
+   CHILD'S LETTER STATIONERY
+========================================== */
+
+.letter-paper {
+    position: relative;
+    padding: 55px 48px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 35px,
+            #eae4db 36px
+        ),
+        #fffdf8;
+    border: 1px solid #e6d8c4;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(80, 50, 30, 0.07);
+}
+
+.letter-paper::before {
+    content: "✉ NORTH POLE MAIL ✉";
+    position: absolute;
+    top: 20px;
+    right: 26px;
+    color: #a56861;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transform: rotate(5deg);
+}
+
+.letter-greeting,
+.letter-signoff {
+    color: #811b27;
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+.letter-body {
+    color: #44352f;
+    font-size: 17px;
+    line-height: 2.1;
+    white-space: pre-wrap;
+}
+
+.letter-signoff {
+    margin-top: 30px;
+}
+
+.letter-archive-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 16px 0 28px;
+}
+
+.letter-archive-actions .secondary-btn {
+    font-size: 13px;
+    padding: 10px 16px;
+}
+
+
