@@ -676,13 +676,14 @@ button:disabled {
 
 .santa-page .child-card {
     position: relative;
+    --child-avatar: "🎄";
     min-height: 85px;
     padding: 18px 45px 18px 20px;
     border-radius: 13px;
 }
 
 .santa-page .child-card::before {
-    content: "🎄";
+    content: var(--child-avatar, "🎄");
     float: left;
     width: 48px;
     height: 48px;
@@ -2020,4 +2021,43 @@ a.recent-letter-card:hover {
     #dashboard-gifts {
         grid-template-columns: 1fr;
     }
+}
+/* North Pole Mailbox */
+body.letter-page {
+    background:
+            radial-gradient(circle, #fff 1.5px, transparent 2px) 0 0 / 44px 44px,
+            radial-gradient(circle, #fff 1px, transparent 2px) 18px 23px / 58px 58px,
+            linear-gradient(160deg, #dce8f0, #fff1e6 60%, #e3ebe3);
+}
+
+.letter-page .letter-paper {
+    padding: clamp(1rem, 4vw, 3rem);
+    border: 7px solid transparent;
+    border-radius: 20px;
+    background:
+            linear-gradient(#fff8e9, #fff8e9) padding-box,
+            repeating-linear-gradient(
+                    135deg,
+                    #a62539 0 12px,
+                    #fff8e9 12px 24px
+            ) border-box;
+    box-shadow: 0 12px 30px #55252a26;
+}
+
+.letter-page #letter-text {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: auto;
+    field-sizing: content;
+    min-height: 12rem;
+    max-height: 22rem;
+    padding: 0 1rem;
+    line-height: 2rem;
+    background: repeating-linear-gradient(
+            #fffcf5 0 calc(2rem - 1px),
+            #ddc9af calc(2rem - 1px) 2rem
+    ) local;
+    overflow-y: auto;
+    resize: vertical;
 }
