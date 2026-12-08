@@ -2120,26 +2120,40 @@ body.letter-page {
 }
 
 
-/* ==========================================
-   CHILD'S LETTER STATIONERY
 
-.letter-paper {
+
+/* ==========================================
+   SAVED CHILD LETTER - STATIONERY
+========================================== */
+
+
+.letter-details-page .letter-paper {
     position: relative;
-    padding: 55px 48px;
-    background:
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 35px,
-            #eae4db 36px
-        ),
-        #fffdf8;
-    border: 1px solid #e6d8c4;
-    border-radius: 14px;
-    box-shadow: 0 5px 18px rgba(80, 50, 30, 0.07);
+    padding: 55px 48px 45px;
+    background: #fffaf4;
+    border: 2px dashed #c99886;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(80, 40, 30, 0.05);
 }
 
-.letter-paper::before {
+.letter-details-page .letter-body {
+    padding: 12px 18px;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 33px,
+        #eee4d8 34px,
+        transparent 35px
+    );
+    color: #44352f;
+    font-size: 17px;
+    line-height: 35px;
+    white-space: pre-wrap;
+    border-radius: 8px;
+}
+
+
+.letter-details-page .letter-paper::before {
     content: "✉ NORTH POLE MAIL ✉";
     position: absolute;
     top: 20px;
@@ -2151,34 +2165,45 @@ body.letter-page {
     transform: rotate(5deg);
 }
 
-.letter-greeting,
-.letter-signoff {
+.letter-details-page .letter-greeting {
     color: #811b27;
     font-family: Georgia, serif;
-    font-size: 24px;
+    font-size: 25px;
+    margin-bottom: 22px;
 }
 
-.letter-body {
+.letter-details-page .letter-body {
     color: #44352f;
     font-size: 17px;
     line-height: 2.1;
     white-space: pre-wrap;
 }
 
-.letter-signoff {
-    margin-top: 30px;
+.letter-details-page .letter-signoff {
+    margin-top: 28px;
+    color: #811b27;
+    font-family: Georgia, serif;
+    font-size: 24px;
 }
 
-.letter-archive-actions {
+.letter-details-page .letter-signoff p {
+    margin-bottom: 12px;
+}
+
+.letter-details-page .letter-archive-actions {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     margin: 16px 0 28px;
 }
 
-.letter-archive-actions .secondary-btn {
+.letter-details-page .letter-archive-actions .secondary-btn {
     font-size: 13px;
     padding: 10px 16px;
 }
+
+
+
+
 
 
