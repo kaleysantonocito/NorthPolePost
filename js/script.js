@@ -819,6 +819,26 @@ if (santaLetterForm) {
                 return;
             }
 
+
+            // Save Santa's AI-generated reply to this letter
+            if (typeof aiResult?.reply === "string" && aiResult.reply.trim()) {
+                const { error: replyError } = await supabaseClient
+                    .from("santa_letters")
+                    .update({
+                        santa_reply: aiResult.reply.trim()
+                    })
+                    .eq("letter_id", savedLetter.letter_id)
+                    .eq("child_id", savedLetter.child_id);
+
+                if (replyError) {
+                    console.error("Error saving Santa's reply:", replyError);
+                    message.textContent =
+                        "Your letter was saved, but Santa's reply couldn't be saved.";
+                    return;
+                }
+            }
+
+
             // Display extracted gifts in the console for testing
             console.log("Letter ID:", savedLetter.letter_id);
             console.log("Child ID:", savedLetter.child_id);
@@ -996,11 +1016,13 @@ async function loadLetterDetails() {
         return;
     }
 
+    
     const { data: letter, error } = await supabaseClient
         .from("santa_letters")
-        .select("letter_id, child_id, letter_text, created_at")
+        .select("letter_id, child_id, letter_text, santa_reply, created_at")
         .eq("letter_id", letterId)
         .maybeSingle();
+
 
     if (error || !letter) {
         title.textContent = "Letter not found";
@@ -1035,6 +1057,24 @@ async function loadLetterDetails() {
     document.getElementById("letter-details-signature").textContent =
         child.first_name + " ❤️";
 
+    
+    // Display Santa's saved reply
+    const santaReplySection =
+        document.getElementById("santa-reply-section");
+
+    const santaReplyText =
+        document.getElementById("santa-reply-text");
+
+    if (santaReplySection && santaReplyText) {
+        if (letter.santa_reply?.trim()) {
+            santaReplyText.textContent = letter.santa_reply;
+            santaReplySection.hidden = false;
+        } else {
+            santaReplySection.hidden = true;
+        }
+    }
+
+
     document.title =
         `${child.first_name}'s Letter | Letters to Santa`;
 
@@ -1047,7 +1087,7 @@ async function loadLetterDetails() {
         if (deleteButton.disabled) return;
 
         const confirmed = window.confirm(
-            "Permanently delete this letter and its associated gift requests?"
+            "Remove this letter from your mailbox? This will also remove its gift requests and cannot be undone."
         );
         if (!confirmed) return;
 
