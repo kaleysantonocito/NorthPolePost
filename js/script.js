@@ -1604,7 +1604,9 @@ async function loadDashboardGifts() {
         }
 
         const name = document.createElement("h2");
-        name.textContent = child.first_name;
+        const avatars = ["🎄", "🦌", "⛄", "🍪", "🎁", "🔔"];
+        const avatar = avatars[Number(child.child_id) % avatars.length];
+        name.textContent = `${avatar} ${child.first_name}`;
 
         const items = document.createElement("div");
         items.className = "wishlist-grid";
