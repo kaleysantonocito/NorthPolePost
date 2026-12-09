@@ -2012,9 +2012,19 @@ a.recent-letter-card:hover {
     font-size: 13px;
     margin: 7px 0;
 }
+ /* One full-width section per child */
 #dashboard-gifts {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+/* Presents sit side by side inside each child's section */
+#dashboard-gifts .child-gift-box .wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 1rem;
+    overflow-wrap: anywhere;
 }
 
 /* ==========================================
@@ -2120,11 +2130,12 @@ body.letter-page {
 }
 
 
+/*==========================================
+   CHILD'S LETTER STATIONER */
 
 
 /* ==========================================
    SAVED CHILD LETTER - STATIONERY
-========================================== */
 
 
 .letter-details-page .letter-paper {
