@@ -1,4 +1,3 @@
-
 # Letters to Santa
 
 Letters to Santa is a Christmas-themed web application designed to help parents organize their children's Christmas wishes. Parents can create child profiles, submit letters to Santa, and use AI to automatically identify requested gifts.
