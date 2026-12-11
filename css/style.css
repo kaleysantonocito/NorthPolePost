@@ -2131,12 +2131,8 @@ body.letter-page {
 
 
 /*==========================================
-   CHILD'S LETTER STATIONER */
-
-
-/* ==========================================
-   SAVED CHILD LETTER - STATIONERY
-
+   CHILD'S LETTER STATIONERY 
+========================================== */
 
 .letter-details-page .letter-paper {
     position: relative;
@@ -2214,7 +2210,89 @@ body.letter-page {
 }
 
 
+/* ==========================================
+   MOBILE LAYOUT
+========================================== */
 
+.mobile-menu {
+    display: none;
+}
 
+@media (max-width: 768px) {
 
+    .dashboard-layout {
+        flex-direction: column;
+    }
 
+    .santa-page .santa-sidebar {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+        background: var(--red);
+        color: white;
+        padding: 16px 20px;
+    }
+
+    .mobile-menu summary {
+        cursor: pointer;
+        font-family: Georgia, serif;
+        font-size: 19px;
+        font-weight: bold;
+        list-style: none;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-menu nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 18px;
+    }
+
+    .mobile-menu nav a {
+        color: white;
+        text-decoration: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    .mobile-menu nav a:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .santa-page .santa-content {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .child-details-page .all-letters-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .child-details-page .all-letters-heading h2 {
+        font-size: 24px;
+    }
+
+    .child-info-section,
+    .child-letters-section {
+        padding: 20px;
+    }
+
+    .child-actions {
+        width: 100%;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .child-actions button {
+        flex: 1;
+    }
+}
